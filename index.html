@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<title>RutaSM · Leaflet</title>
+<style>
+:root{--red:#8b1a1a;--gold:#b8860b;--ink:#241f1d;--mut:#6f6560;--bg:#fffdf9;--line:#e6ddd2;--route:#c0262d;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#222}
+#map{position:fixed;inset:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+#top{position:fixed;left:10px;right:10px;top:calc(10px + var(--sat));z-index:5;max-width:560px;margin:auto}
+#sb{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:28px;padding:6px 8px 6px 16px;box-shadow:0 3px 14px #0006}
+#sb input{flex:1;border:0;outline:0;background:none;font-size:16px;min-width:0}
+#sb button{border:0;background:var(--red);color:#fff;border-radius:50%;width:34px;height:34px;font-weight:700}
+#sug{background:var(--bg);border-radius:16px;margin-top:6px;box-shadow:0 3px 14px #0006;max-height:42vh;overflow:auto;display:none}
+#sug div{padding:11px 16px;border-bottom:1px solid var(--line)}#sug div:last-child{border:0}#sug small{color:var(--mut);display:block}
+#chips{display:flex;gap:7px;overflow-x:auto;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;border:0;background:var(--bg);border-radius:18px;padding:7px 13px;box-shadow:0 2px 8px #0005;font-weight:600;font-size:13px}
+.chip.on{background:var(--red);color:#fff}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-radius:22px 22px 0 0;padding:8px 14px calc(14px + var(--sab));box-shadow:0 -6px 24px #0007;transform:translateY(110%);transition:transform .3s;max-width:600px;margin:auto}
+#sheet.show{transform:none}#sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+#pn{font:700 18px Georgia,serif;color:var(--red)}#pf{color:var(--mut);font-size:12.5px;margin-bottom:8px}
+#alts{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.alt{flex:1;min-width:104px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;text-align:left}
+.alt b{display:block;font-size:19px}.alt small{color:var(--mut)}.alt.on{border-color:var(--red);background:#fbefee}
+.big{width:100%;border:0;border-radius:14px;background:var(--gold);color:#201400;font-weight:800;font-size:16px;padding:12px}
+#sheet.nav #alts,#sheet.nav #pf{display:none}
+#banner{position:fixed;left:10px;right:10px;top:calc(10px + var(--sat));z-index:7;background:var(--red);color:#fff;border-radius:18px;padding:12px 14px;display:none;gap:12px;align-items:center;box-shadow:0 4px 18px #000a;max-width:560px;margin:auto}
+#bi{font-size:34px;line-height:1}#bt{font-size:17px}#bs{display:block;opacity:.9}
+#toast{position:fixed;left:10px;right:10px;bottom:calc(150px + var(--sab));z-index:9;background:#241f1d;color:#fff;padding:9px 13px;border-radius:12px;display:none;max-width:560px;margin:auto}
+#tour{position:fixed;z-index:10;background:var(--bg);box-shadow:0 8px 30px #000a}
+.custom-div-icon{background:transparent;border:0}
+.leaflet-control-attribution{font-size:10px}
+#tour{left:10px;right:10px;bottom:calc(14px + var(--sab));border:2px solid var(--gold);border-radius:16px;padding:11px 13px;display:none;max-width:560px;margin:auto;z-index:8}
+#tour b{font:700 15px Georgia,serif;color:var(--red)}#tour p{margin:3px 0 8px}#tour div{display:flex;gap:8px;align-items:center}#tour span{flex:1;color:var(--gold);letter-spacing:3px}
+#tour button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px}#tour .p{background:var(--gold);border-color:var(--gold);font-weight:700}
+dialog{width:min(720px,94vw);max-height:86vh;border:2px solid var(--gold);border-radius:14px;padding:12px}
+dialog pre{overflow:auto;max-height:62vh;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f6f1ea;padding:10px;border-radius:8px}
+.pin{display:flex;flex-direction:column;align-items:center;transform:translateY(8px);cursor:pointer}
+.pin i{font-style:normal;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 2px 8px #0008}
+.pin i span{transform:rotate(45deg);font-size:16px}.pin em{font:700 11px system-ui;background:#fffd;border-radius:8px;padding:1px 6px;margin-top:3px;white-space:nowrap;color:var(--ink)}
+.dot{width:22px;height:22px;border-radius:50%;background:#1f6fe0;border:3px solid #fff;box-shadow:0 0 0 0 #1f6fe0aa;animation:pu 1.6s infinite}
+@keyframes pu{to{box-shadow:0 0 0 22px #1f6fe000}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style></head>
+<body>
+<div id="map"></div>
+<div id="top"><div id="sb"><span aria-hidden="true">🔎</span><input id="q" placeholder="¿A dónde vas en la UNMSM?" autocomplete="off" aria-label="Buscar destino"><button id="alg" title="Ver algoritmo">{ }</button></div>
+<div id="sug"></div>
+<div id="chips"><button class="chip" id="cg">🕸 Grafo</button><button class="chip" id="co">🚧 Obra</button><button class="chip" id="cs">🗺 Mapa</button><button class="chip" id="cp">📍 Mi GPS</button><button class="chip" id="ct">▶ Recorrido</button></div></div>
+<div id="banner"><b id="bi">⬆</b><div><b id="bt"></b><small id="bs"></small></div></div>
+<div id="sheet"><div id="pn"></div><div id="pf"></div><div id="alts"></div><button class="big" id="go">Iniciar caminata</button></div>
+<div id="toast"></div>
+<div id="tour"><b id="tt"></b><p id="tx"></p><div><span id="dots"></span><button id="sk">Omitir</button><button class="p" id="nx">Siguiente</button></div></div>
+<dialog id="dlg"><b>Algoritmo A* (Dijkstra con heurística)</b><pre id="code"></pre><button class="big" id="cls">Cerrar</button></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* ═════════ 1. DATOS DEL CAMPUS ═════════ */
+// Plano local en metros alrededor de un origen. En 650 m el error de esta conversión es despreciable.
+const O=[-12.0540,-77.0870];
+const xy=(la,lo)=>[(lo-O[1])*108900,(O[0]-la)*110600];
+const ll=(x,y)=>({lat:O[0]-y/110600,lng:O[1]+x/108900});
+const POI=[ // id, nombre, nombre corto, ícono, latitud, longitud (coordenadas reales aportadas)
+["mat","Facultad de Ciencias Matemáticas","CCMM","➗",-12.06033073769272,-77.08206930876248],
+["qui","Facultad de Química e Ing. Química","Química","⚗️",-12.060269261047916,-77.08367980893114],
+["ind","Facultad de Ingeniería Industrial","Industrial","⚙️",-12.05979044168939,-77.08101475736547],
+["der","Facultad de Derecho y Cs. Políticas","Derecho","⚖️",-12.058457016178801,-77.08072346103854],
+["soc","Facultad de Ciencias Sociales","Sociales","👥",-12.05801689201402,-77.08167203500615],
+["adm","Facultad de Ciencias Administrativas","Administrativas","📊",-12.057653055172262,-77.08148551687623],
+["est","Estadio de la Universidad","Estadio","🏟️",-12.057402917111627,-77.0832528707949],
+["edu","Facultad de Educación","Educación","🎓",-12.054531618206415,-77.08473999140207],
+["zul","Biblioteca Pedro Zulen","Biblioteca","📚",-12.055711061437478,-77.08584978487283],
+["hua","Huaca San Marcos","Huaca","🏺",-12.06011570700252,-77.08651450619321],
+["geo","Facultad de Ingeniería Geológica","Geológica","⛏️",-12.06058421278241,-77.08482667050951]];
+// Puntos añadidos desde CroquisA.pdf. Coordenadas aproximadas por georreferenciación visual.
+// Todos se conectan al grafo mediante un acceso al segmento de sendero más cercano; la geometría
+// de esos accesos es provisional y debe verificarse sobre el terreno.
+POI.push(
+["met","E.P. Ingeniería Metalúrgica","Metalúrgica","🔩",-12.06041861,-77.08246337],
+["qant","Fac. Química e Ing. Química – Pabellón Antiguo","Química antiguo","⚗️",-12.06044121,-77.08373621],
+["bio","Facultad de Ciencias Biológicas","Biológicas","🧬",-12.06042973,-77.08156206],
+["fis","Facultad de Ciencias Físicas","Físicas","⚛️",-12.06016368,-77.08185861],
+["eco","Fac. Ciencias Económicas y Ciencias Contables","Económicas / Contables","📊",-12.05920587,-77.08063329],
+["let","Facultad de Letras y Ciencias Humanas","Letras","📖",-12.05749539,-77.08132975],
+["cli","Clínica Universitaria","Clínica","🏥",-12.05685094,-77.08017989],
+["edf","E.P. Educación Física","Educación Física","🏃",-12.05540800,-77.08371970],
+["geo2","E.P. Geografía e Ingeniería Geográfica","Geografía","🌎",-12.05577897,-77.08474720],
+["odo","Facultad de Odontología","Odontología","🦷",-12.05480619,-77.08497052],
+["econ2","Facultad de Ciencias Económicas – Pabellón Nuevo","Económicas nuevo","📈",-12.05412347,-77.08472101],
+["sis","Facultad de Ingeniería de Sistemas","Sistemas","💻",-12.05377209,-77.08403234],
+["pre","Centro Preuniversitario","Preuniversitario","🏫",-12.05322969,-77.08404541],
+["min","E.P. Ingeniería de Minas","Minas","⛏️",-12.05367568,-77.08547811],
+["psi","Facultad de Psicología","Psicología","🧠",-12.05324887,-77.08512491],
+["ele","Fac. Ingeniería Electrónica y Eléctrica – Pabellón Nuevo","Electrónica","🔌",-12.05620050,-77.08556716],
+["civil","E.P. Ingeniería Civil","Civil","🏗️",-12.05592145,-77.08589546],
+["mec","E.P. Ingeniería Mecánica de Fluidos – Pabellón Nuevo","Mecánica de Fluidos","⚙️",-12.05623996,-77.08626093],
+["pos","Escuela de Posgrado","Posgrado","🎓",-12.05327070,-77.08406296],
+["oca","Oficina Central de Admisión (OCA)","OCA","📝",-12.05300322,-77.08427895],
+["p1","Puerta 1 – Av. Venezuela","Puerta 1","🚪",-12.06112213,-77.08617550],
+["p2","Puerta 2 – Av. Universitaria","Puerta 2","🚪",-12.06039968,-77.07987031],
+["p3","Puerta 3 – Av. Universitaria","Puerta 3","🚪",-12.05815849,-77.07971075],
+["p7","Puerta 7 – Av. Germán Amézaga","Puerta 7","🚪",-12.05489144,-77.08289639],
+["p7a","Puerta 7A – Av. Germán Amézaga","Puerta 7A","🚪",-12.05299533,-77.08307104],
+["p8","Puerta 8 – Av. Óscar R. Benavides","Puerta 8","🚪",-12.05298613,-77.08637159]
+);
+const N={},E=[];
+POI.forEach(p=>{const[x,y]=xy(p[4],p[5]);N[p[0]]={x,y,n:p[1],c:p[2],i:p[3],poi:1}});
+const J=(id,x,y,n)=>N[id]={x,y,n:n||null};
+J('g1',718,300,'la puerta de la Av. Amézaga');J('g2',470,748,'la puerta de la Av. Venezuela');
+[['am',650,330],['j1',650,400],['j2',630,480],['j3',640,560],['j4',590,650],['jr',560,390],['pk',455,690],['js',450,600],['jq',355,600],['jw',210,300],['jn',190,120],['je',330,130],['w1',110,400],['w2',90,560]].forEach(a=>J(a[0],a[1],a[2]));
+for(let i=0;i<12;i++){const a=i*Math.PI/6;J('r'+i,408+115*Math.cos(a),376+150*Math.sin(a))} // vía que rodea el estadio
+// Tramo = arista. s: tiene escaleras · o: se cierra con la obra simulada
+// kind='access' identifica el conector aproximado entre un edificio/puerta y un sendero.
+const e=(a,b,s,o,kind)=>E.push({a,b,d:Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y),s:!!s,o:!!o,kind:kind||'path'});
+for(let i=0;i<12;i++)e('r'+i,'r'+((i+1)%12));
+[['g1','am'],['am','j1'],['j1','jr'],['jr','r0'],['adm','jr'],['adm','j1'],['j1','j2'],['j2','der'],['j2','soc'],['soc','adm'],['j2','j3'],['j3','j4'],['j4','ind'],['j4','mat'],['mat','pk'],['pk','qui'],['pk','g2'],['js','r3'],['js','j4'],['qui','jq'],['jq','r4'],['qui','geo'],['geo','hua'],['hua','w2'],['w2','w1'],['w1','zul'],['w1','jw'],['zul','jn'],['jn','edu'],['edu','je'],['je','r9'],['r6','jw'],['est','r0'],['est','r6']].forEach(a=>e(a[0],a[1]));
+e('soc','r1',1);e('j3','ind',1);e('pk','js',0,1);
+
+/* Conexión automática de los puntos nuevos al grafo original.
+   Cada POI nuevo se conecta al punto más cercano de un sendero existente.
+   El sendero se divide en ese punto para conservar la topología y su peso.
+   Los conectores se identifican como 'access' y se dibujan discontinuos:
+   son aproximaciones cartográficas, no senderos levantados en campo. */
+const POI_NUEVOS=POI.slice(11);
+const ARISTAS_BASE=E.slice();
+const conexionesPOI={};
+const snapsPorArista=new Map();
+function proyectarSegmento(p,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,den=dx*dx+dy*dy;
+ const t=den?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/den)):0;
+ const x=a.x+t*dx,y=a.y+t*dy;
+ return {t,x,y,d:Math.hypot(p.x-x,p.y-y)};
+}
+for(const p of POI_NUEVOS){
+ const id=p[0],pt=N[id];let mejor=null;
+ for(const ar of ARISTAS_BASE){
+  if(ar.s)continue; // un acceso nuevo nunca debe depender exclusivamente de escaleras
+  const pr=proyectarSegmento(pt,N[ar.a],N[ar.b]);
+  if(!mejor||pr.d<mejor.d)mejor={...pr,ar};
+ }
+ if(!mejor)continue;
+ let acceso;
+ if(mejor.t<=0.015)acceso=mejor.ar.a;
+ else if(mejor.t>=0.985)acceso=mejor.ar.b;
+ else{
+  acceso='ac_'+id;
+  N[acceso]={x:mejor.x,y:mejor.y,n:'Conexión peatonal a '+pt.n,access:1};
+  if(!snapsPorArista.has(mejor.ar))snapsPorArista.set(mejor.ar,[]);
+  snapsPorArista.get(mejor.ar).push({id:acceso,t:mejor.t});
+ }
+ conexionesPOI[id]={acceso,distancia:mejor.d,arista:mejor.ar.a+'-'+mejor.ar.b};
+}
+// Sustituye cada arista que recibió accesos por sus tramos consecutivos.
+const E_RECONSTRUIDAS=[];
+for(const ar of ARISTAS_BASE){
+ const cortes=(snapsPorArista.get(ar)||[]).sort((a,b)=>a.t-b.t);
+ if(!cortes.length){E_RECONSTRUIDAS.push(ar);continue;}
+ let anterior=ar.a;
+ for(const corte of cortes){
+  E_RECONSTRUIDAS.push({a:anterior,b:corte.id,d:Math.hypot(N[anterior].x-N[corte.id].x,N[anterior].y-N[corte.id].y),s:ar.s,o:ar.o,kind:ar.kind||'path'});
+  anterior=corte.id;
+ }
+ E_RECONSTRUIDAS.push({a:anterior,b:ar.b,d:Math.hypot(N[anterior].x-N[ar.b].x,N[anterior].y-N[ar.b].y),s:ar.s,o:ar.o,kind:ar.kind||'path'});
+}
+E.splice(0,E.length,...E_RECONSTRUIDAS);
+for(const p of POI_NUEVOS){const c=conexionesPOI[p[0]];if(c)e(p[0],c.acceso,false,false,'access');}
+
+const ADJ={};for(const id in N)ADJ[id]=[];E.forEach(t=>{ADJ[t.a].push({to:t.b,e:t});ADJ[t.b].push({to:t.a,e:t})});
+const arista=(a,b)=>ADJ[a]?.find(x=>x.to===b)?.e||null;
+
+/* ═════════ 2. ALGORITMO (para exponer) ═════════ */
+function rutaAStar(origen,destino,modo,obra){
+  if(!N[origen]||!N[destino]||!ADJ[origen]||!ADJ[destino]||origen===destino)return null;
+  // ── PASO 0: parámetros según el modo ──
+  // Velocidad de caminata en m/s: 1.4 peatón estándar, 1.0 movilidad reducida.
+  const vel = modo==='accesible' ? 1.0 : 1.4;
+  // Peso w(e) de cada tramo. 'corta' minimiza metros; los otros modos minimizan segundos:
+  //   w(e) = d(e)/v + τ(e),  con τ = 20 s si el tramo tiene escaleras.
+  const w = e => modo==='corta' ? e.d : e.d/vel + (e.s ? 20 : 0);
+  // Heurística h(n): distancia en línea recta de n al destino, en las mismas unidades que w.
+  // Es ADMISIBLE (nunca sobrestima el costo real), así A* sigue devolviendo la ruta óptima.
+  // Si h(n)=0 para todo n, el algoritmo es exactamente Dijkstra.
+  const h = n => { const d=Math.hypot(N[n].x-N[destino].x, N[n].y-N[destino].y); return modo==='corta' ? d : d/vel; };
+  // ── PASO 1: inicialización ──
+  const g={}, padre={}, abierto=[], cerrado={};   // g[n] = mejor costo conocido origen→n
+  for (const id in N) g[id]=Infinity;
+  g[origen]=0; abierto.push(origen);
+  let explorados=0;
+  // ── PASO 2: ciclo principal ──
+  while (abierto.length) {
+    // 2a. Tomar el nodo abierto con menor f(n) = g(n) + h(n).
+    //     (Búsqueda lineal: suficiente para el tamaño actual del grafo; un heap escalaría mejor.)
+    let k=0;
+    for (let i=1;i<abierto.length;i++) if (g[abierto[i]]+h(abierto[i]) < g[abierto[k]]+h(abierto[k])) k=i;
+    const u = abierto.splice(k,1)[0];
+    if (cerrado[u]) continue;
+    cerrado[u]=true; explorados++;
+    // 2b. ¿Llegamos? Reconstruir el camino siguiendo los 'padre' hacia atrás.
+    if (u===destino) {
+      const path=[u]; while (padre[path[0]]) path.unshift(padre[path[0]]);
+      return { path, costo:g[u], explorados };
+    }
+    // 2c. Relajación: ver si pasar por u mejora el costo de cada vecino v.
+    for (const {to:v, e} of ADJ[u]) {
+      if (cerrado[v]) continue;
+      if (modo==='accesible' && e.s) continue;   // la ruta accesible descarta las escaleras
+      if (obra && e.o) continue;                  // tramo cerrado por obra (restricción dinámica)
+      const nuevo = g[u] + w(e);
+      if (nuevo < g[v]) { g[v]=nuevo; padre[v]=u; abierto.push(v); }
+    }
+  }
+  return null; // 2d. Sin camino posible
+}
+// Complejidad actual: O(V²+E), por la selección lineal del menor f(n). Con heap: O((V+E) log V).
+
+function pasos(p){const S=[];let ini=0,acc=0,verbo='Sal y avanza',esc=false;
+ for(let i=0;i<p.length-1;i++){const t=arista(p[i],p[i+1]);acc+=t.d;esc=esc||t.s;const fin=i+1===p.length-1;let giro=0;
+  if(!fin){const a=N[p[i]],b=N[p[i+1]],c=N[p[i+2]],u=[b.x-a.x,b.y-a.y],v=[c.x-b.x,c.y-b.y];giro=Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1])*180/Math.PI}
+  if(fin||Math.abs(giro)>35){S.push({t:(esc?'Sube o baja las escaleras · ':'')+verbo+' '+Math.round(acc)+' m',a:ini,b:i+1,m:acc});ini=i+1;acc=0;esc=false;verbo=giro>0?'Gira a la derecha y avanza':'Gira a la izquierda y avanza'}}
+ S.push({t:'Llegaste: '+N[p[p.length-1]].n,a:p.length-1,b:p.length,m:0});return S}
+
+/* ═════════ 3. ESTADO E INTERFAZ ═════════ */
+const $=id=>document.getElementById(id),nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const MODOS={rapida:'Más rápida',corta:'Más corta',accesible:'Accesible'};
+let map,baseOSM,baseSat,mapMode='satellite',origen='g1',destino=null,modo='rapida',obra=false,R={},cap=[],mk=[],grafo=[],anim=0,gpsId=null,wk=null;
+const fmt=s=>Math.max(1,Math.round(s/60))+' min',nom=id=>N[id].n||'un punto del mapa';
+function toast(t){const o=$('toast');o.textContent=t;o.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>o.style.display='none',4800)}
+function pin(id,col){const d=document.createElement('div');d.className='pin';d.innerHTML=`<i style="background:${col||''}"><span>${N[id].i||'📍'}</span></i><em>${N[id].c||''}</em>`;return d}
+function mkr(pos,el,z,size=[90,58],anchor=[40,42]){const icon=L.divIcon({className:'custom-div-icon',html:el,iconSize:size,iconAnchor:anchor});const m=L.marker(pos,{icon,zIndexOffset:z||0,keyboard:false}).addTo(map);mk.push(m);return m}
+function stats(p,m){const v=m==='accesible'?1:1.4;let d=0,t=0;for(let i=0;i<p.length-1;i++){const q=arista(p[i],p[i+1]);if(!q)continue;d+=q.d;t+=q.d/v+(q.s?20:0)}return{d,t}}
+function calcular(){cap.forEach(x=>map.removeLayer(x));cap=[];mk.forEach(m=>map.removeLayer(m));mk=[];R={};
+ POI.forEach(p=>{const el=pin(p[0]);el.onclick=()=>elegir(p[0]);mkr(ll(N[p[0]].x,N[p[0]].y),el)});
+ if(obra){const a=N.pk,b=N.js,el=document.createElement('div');el.textContent='🚧';el.style.fontSize='26px';mkr(ll((a.x+b.x)/2,(a.y+b.y)/2),el,5,[36,36],[18,18])}
+ const o=N[origen],d=document.createElement('div');d.className='pin';d.innerHTML='<i style="background:#2e7d4f"><span>🚶</span></i><em>Desde aquí</em>';mkr(ll(o.x,o.y),d,9);
+ if(!destino){$('sheet').classList.remove('show');$('go').disabled=true;return}
+ for(const m in MODOS){const r=origen===destino?null:rutaAStar(origen,destino,m,obra);if(r)R[m]={...r,...stats(r.path,m)}}
+ if(!R[modo]&&Object.keys(R).length)modo=Object.keys(R)[0];
+ const accesoUsado=R[modo]?.path.reduce((s,id,i,p)=>{if(i===p.length-1)return s;const ar=arista(id,p[i+1]);return s+(ar?.kind==='access'?ar.d:0)},0)||0;
+ $('pn').textContent=N[destino].n;$('pf').textContent='Desde: '+nom(origen)+' · toca el mapa para cambiar tu posición'+(accesoUsado?' · conexión estimada: '+Math.round(accesoUsado)+' m':'');
+ if(origen===destino){$('alts').innerHTML='<p>Ya estás en tu destino.</p>';}
+ else if(!Object.keys(R).length){$('alts').innerHTML='<p>No se encontró una ruta entre estos puntos.</p>';}
+ else{$('alts').innerHTML=Object.keys(R).map(m=>`<button class="alt ${m===modo?'on':''}" data-m="${m}"><small>${MODOS[m]}</small><b>${fmt(R[m].t)}</b><small>${Math.round(R[m].d)} m</small></button>`).join('');}
+ $('go').disabled=origen===destino||!R[modo];
+ $('sheet').classList.add('show');
+ const bd=L.latLngBounds([]);
+ const dibujar=(path,estilo)=>{for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1],ar=arista(a,b);if(!ar)continue;const acceso=ar.kind==='access';const est={...estilo,color:acceso?'#ef8b24':estilo.color,dashArray:acceso?'6 7':undefined,weight:acceso?Math.max(4,(estilo.weight||4)-1):(estilo.weight||4)};const ll2=[ll(N[a].x,N[a].y),ll(N[b].x,N[b].y)];ll2.forEach(q=>bd.extend(q));cap.push(L.polyline(ll2,est).addTo(map));}};
+ Object.keys(R).forEach(m=>{if(m===modo)return;dibujar(R[m].path,{color:'#fff',opacity:.7,weight:4});});
+ if(R[modo]){dibujar(R[modo].path,{color:'#c0262d',weight:6,lineCap:'round',lineJoin:'round'});map.fitBounds(bd,{paddingTopLeft:[40,150],paddingBottomRight:[40,300]});}}
+function elegir(id){destino=id;$('q').value=N[id].n;$('sug').style.display='none';$('q').blur();parar();calcular()}
+function sugerir(){const t=nrm($('q').value),L=POI.filter(p=>nrm(p[1]).includes(t)||nrm(p[2]).includes(t));
+ $('sug').innerHTML=L.map(p=>`<div data-i="${p[0]}">${p[3]} ${p[1]}<small>Ciudad Universitaria · UNMSM</small></div>`).join('')||'<div>Sin resultados</div>';$('sug').style.display='block'}
+$('q').oninput=sugerir;$('q').onfocus=()=>{$('q').select();sugerir()};$('sug').onclick=ev=>{const d=ev.target.closest('[data-i]');if(d)elegir(d.dataset.i)};
+$('alts').onclick=ev=>{const b=ev.target.closest('.alt');if(b){modo=b.dataset.m;parar();calcular()}};
+function cercano(x,y){let b=null,m=1e9;for(const id in N){const d=Math.hypot(N[id].x-x,N[id].y-y);if(d<m){m=d;b=id}}return{id:b,d:m}}
+
+/* ═════════ 4. NAVEGACIÓN SIMULADA ═════════ */
+function parar(){if(anim){cancelAnimationFrame(anim);anim=0}if(wk){map.removeLayer(wk);wk=null}$('banner').style.display='none';$('sheet').classList.remove('nav');$('go').textContent='Iniciar caminata'}
+$('go').onclick=()=>{const r=R[modo];if(!r)return;if(anim){parar();calcular();return}
+ const P=r.path.map(i=>N[i]),S=pasos(r.path),distancias=[0];for(let i=1;i<P.length;i++)distancias.push(distancias[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y));
+ const T=distancias[distancias.length-1],v=Math.max(T/14,24);let t0=null;
+ const el=document.createElement('div');el.className='dot';wk=L.marker(ll(P[0].x,P[0].y),{icon:L.divIcon({className:'custom-div-icon',html:el,iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:20,keyboard:false}).addTo(map);
+ $('sheet').classList.add('nav');$('go').textContent='Salir de la navegación';$('banner').style.display='flex';$('pn').textContent='Camino a '+N[destino].c;map.setZoom(19);
+ const f=ts=>{if(t0===null)t0=ts;const s=Math.min((ts-t0)/1000*v,T);let k=1;while(k<distancias.length-1&&distancias[k]<s)k++;
+  const u=(s-distancias[k-1])/((distancias[k]-distancias[k-1])||1),x=P[k-1].x+(P[k].x-P[k-1].x)*u,y=P[k-1].y+(P[k].y-P[k-1].y)*u,q=ll(x,y);wk.setLatLng(q);map.panTo(q,{animate:false});
+  const i=s>=T?S.length-1:S.findIndex(z=>k-1>=z.a&&k-1<z.b),z=S[Math.max(i,0)],rest=T-s;
+  $('bt').textContent=z.t;$('bi').textContent=/Llegaste/.test(z.t)?'🏁':/derecha/.test(z.t)?'➡️':/izquierda/.test(z.t)?'⬅️':'⬆️';
+  $('bs').textContent='Restan '+Math.round(rest)+' m · '+fmt(rest/(r.d/r.t))+' aprox.';
+  $('pf').textContent='';
+  if(s<T)anim=requestAnimationFrame(f);else{anim=0;toast('¡Llegaste a '+N[destino].n+'!');setTimeout(()=>{parar();calcular()},1800)}};
+ anim=requestAnimationFrame(f)};
+
+/* ═════════ 5. BOTONES, GPS Y GRAFO ═════════ */
+$('cg').onclick=()=>{$('cg').classList.toggle('on');if(grafo.length){grafo.forEach(x=>map.removeLayer(x));grafo=[];return}
+ E.forEach(t=>grafo.push(L.polyline([ll(N[t.a].x,N[t.a].y),ll(N[t.b].x,N[t.b].y)],{color:t.kind==='access'?'#ef8b24':t.s?'#ffb300':'#33e0ff',weight:t.kind==='access'?4:3,dashArray:t.kind==='access'?'5 7':null}).addTo(map)));
+ for(const id in N)grafo.push(L.circleMarker(ll(N[id].x,N[id].y),{radius:3.5,stroke:false,fillColor:'#fff',fillOpacity:1}).addTo(map));
+ toast('Grafo: celeste = senderos, naranja = escaleras, discontinuo = conexión aproximada a un edificio o puerta.')};
+$('co').onclick=()=>{obra=!obra;$('co').classList.toggle('on',obra);parar();calcular();if(obra)toast('Obra simulada: se cerró un tramo del estacionamiento y las rutas se recalcularon.')};
+$('cs').onclick=()=>{if(mapMode==='satellite'){map.removeLayer(baseSat);baseOSM.addTo(map);mapMode='street';$('cs').textContent='🛰 Satélite'}else{map.removeLayer(baseOSM);baseSat.addTo(map);mapMode='satellite';$('cs').textContent='🗺 Mapa'}};
+$('cp').onclick=()=>{if(gpsId!==null){navigator.geolocation.clearWatch(gpsId);gpsId=null;$('cp').classList.remove('on');return}
+ if(!navigator.geolocation){toast('Este navegador no ofrece GPS. Toca el mapa para fijar tu posición.');return}
+ $('cp').classList.add('on');gpsId=navigator.geolocation.watchPosition(g=>{const[x,y]=xy(g.coords.latitude,g.coords.longitude),c=cercano(x,y);
+  if(c.d>250){toast('Estás a '+Math.round(c.d)+' m del mapa. Fuera del campus usa el modo simulado.');return}
+  origen=c.id;if(!anim)calcular()},er=>{toast('No se pudo leer el GPS ('+er.message+').');gpsId=null;$('cp').classList.remove('on')},{enableHighAccuracy:true,maximumAge:2000})};
+$('alg').onclick=()=>{$('code').textContent='/* Modelo: grafo G=(V,E,w). Los conectores discontinuos vinculan cada edificio o puerta nueva con el sendero más próximo; su geometría es aproximada. */\n\n'+rutaAStar.toString();$('dlg').showModal()};
+$('cls').onclick=()=>$('dlg').close();
+
+/* ═════════ 6. RECORRIDO GUIADO ═════════ */
+const set=(o,d,m,b)=>{origen=o;modo=m;obra=!!b;$('co').classList.toggle('on',obra);parar();if(d)elegir(d);else{destino=null;calcular()}};
+const TOUR=[
+{t:'Bienvenido a RutaSM',x:'Es un mapa interactivo del campus con capas de calles y satélite, y nuestro propio algoritmo para calcular la ruta.',f(){set('g1',null,'rapida')}},
+{t:'1. Busca y elige',x:'Escribe un destino arriba, o toca un ícono del mapa. Aquí vamos de la puerta de la Av. Amézaga a la Facultad de Educación.',f(){set('g1','edu','rapida')}},
+{t:'2. Rutas alternativas',x:'Compara la más rápida, la más corta y la accesible (sin escaleras). El grafo 🕸 muestra los senderos que usa el algoritmo.',f(){set('soc','ind','accesible')}},
+{t:'3. Obras y GPS',x:'Con 🚧 cerramos un tramo y la ruta se recalcula sola. Con 📍 usas tu ubicación real si estás en el campus. ¡Prueba “Iniciar caminata”!',f(){set('g2','est','rapida',true)}}];
+let ti=0;
+function tour(i){ti=i;$('tour').style.display='block';const s=TOUR[i];$('tt').textContent=s.t;$('tx').textContent=s.x;$('dots').textContent='●'.repeat(i+1)+'○'.repeat(TOUR.length-i-1);$('nx').textContent=i===TOUR.length-1?'Empezar':'Siguiente';s.f()}
+$('nx').onclick=()=>ti<TOUR.length-1?tour(ti+1):$('tour').style.display='none';$('sk').onclick=()=>$('tour').style.display='none';$('ct').onclick=()=>tour(0);
+
+/* ═════════ 7. ARRANQUE: Leaflet ═════════ */
+function init(){
+ map=L.map('map',{zoomControl:true,scrollWheelZoom:true,zoomSnap:0.5}).setView([-12.0576,-77.0836],17);
+ baseOSM=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+ baseSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Source: Esri, Maxar, Earthstar Geographics'});
+ baseSat.addTo(map);
+ map.on('click',ev=>{const[x,y]=xy(ev.latlng.lat,ev.latlng.lng),c=cercano(x,y);if(c.d>150){toast('Toca más cerca de los senderos del campus.');return}origen=c.id;if(gpsId!==null){navigator.geolocation.clearWatch(gpsId);gpsId=null;$('cp').classList.remove('on')}parar();calcular()});
+ $('cs').textContent='🗺 Mapa';calcular();tour(0);
+}
+init();
+</script></body></html>

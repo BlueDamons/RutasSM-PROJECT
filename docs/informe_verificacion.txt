@@ -1,0 +1,35 @@
+INFORME DE VERIFICACIÓN — RUTASM (Leaflet)
+
+Archivo comprobado: rutasm_leaflet_corregido.html
+Base del grafo original: rutasm_google_maps.html
+
+ESTRUCTURA
+- Puntos de interés/destinos: 37 (11 originales + 26 nuevos).
+- Nodos totales del grafo: 80.
+- Aristas totales: 90.
+- Conectores añadidos: 26.
+- Nodos aislados: 0.
+- Aristas de longitud cero: 0.
+
+PRUEBAS EXHAUSTIVAS REGISTRADAS
+- Pares origen-destino por modo: 37 × 36 = 1,332.
+- Modos: rápida, corta y accesible.
+- Escenarios: obra desactivada y obra activada.
+- Cálculos de rutas: 7,992.
+- Rutas fallidas: 0.
+- Rutas con aristas faltantes: 0.
+- Errores al generar instrucciones: 0.
+- Diferencia máxima de costo A* frente a Dijkstra: 0.
+- Comparaciones de los 11 destinos originales antes/después: 660.
+- Cambios de costo en esas comparaciones: 0.
+
+CONEXIONES QUE AÚN DEBEN VALIDARSE EN EL MAPA REAL
+- Los conectores discontinuos son vínculos rectos aproximados entre cada punto nuevo y el tramo de sendero más cercano.
+- No son senderos levantados ni verificados físicamente. Las coordenadas nuevas provienen de una georreferenciación visual del croquis.
+- 11 conectores superan 100 m: sis (114 m), pre (163 m), min (124 m), psi (148 m), pos (158 m), oca (176 m), p2 (142 m), p3 (115 m), p7 (111 m), p7a (247 m), p8 (247 m).
+- Las pruebas confirman conectividad y optimalidad dentro del grafo modelado, pero no demuestran que esos conectores coincidan con caminos peatonales reales.
+
+VALIDACIÓN TÉCNICA REGISTRADA
+- Sintaxis JavaScript validada con node --check.
+- Los conectores nuevos se dibujan en naranja discontinuo y se excluyen de escaleras, para no bloquear el modo accesible.
+- El simulador de obra conserva rutas alternativas en los seis escenarios probados.
