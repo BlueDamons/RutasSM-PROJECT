@@ -1,1 +1,1 @@
-Aplicación web de navegación peatonal para la Ciudad Universitaria de la UNMSM. Utiliza Leaflet y el algoritmo A* para localizar facultades y puntos de interés, y calcular rutas rápidas, cortas y accesibles.
+Zero-setup pedestrian navigation prototype for the UNMSM University City campus: 37 destinations, optimal A* routes, accessible modes, multi-stop planning and step-by-step guidance.

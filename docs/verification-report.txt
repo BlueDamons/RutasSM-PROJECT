@@ -1,0 +1,38 @@
+VERIFICATION REPORT — RUTASM v1 (Leaflet)
+
+Verified file: rutasm_leaflet_corregido.html
+Original graph baseline: rutasm_google_maps.html
+
+STRUCTURE
+- Points of interest/destinations: 37 (11 original + 26 added).
+- Total graph nodes: 80.
+- Total graph edges: 90.
+- Added connectors: 26.
+- Isolated nodes: 0.
+- Zero-length edges: 0.
+
+EXHAUSTIVE ROUTE RUN RECORDED
+- Ordered origin/destination pairs per mode: 37 x 36 = 1,332.
+- Modes: fast, short and accessible.
+- Scenarios: closure disabled and closure enabled.
+- Route computations: 7,992.
+- Failed routes: 0.
+- Routes with missing edges: 0.
+- Instruction-generation errors: 0.
+- Maximum A*-vs-Dijkstra cost difference: 0.
+- Before/after comparisons for the 11 original destinations: 660.
+- Cost changes in those comparisons: 0.
+
+CONNECTORS STILL REQUIRING FIELD VALIDATION
+- Dashed connectors are approximate straight links between each added point and the nearest base path segment.
+- They are not surveyed walkways. The new coordinates come from visual georeferencing of a campus sketch.
+- Eleven connectors exceed 100 m: sis (114 m), pre (163 m), min (124 m), psi (148 m), pos (158 m), oca (176 m), p2 (142 m), p3 (115 m), p7 (111 m), p7a (247 m), p8 (247 m).
+- The tests confirm connectivity and optimality within the modelled graph; they do not prove that these connectors match real pedestrian paths.
+
+RECORDED TECHNICAL VALIDATION
+- JavaScript syntax checked with node --check.
+- New connectors are drawn dashed orange and excluded from stairs so the accessible mode is not blocked.
+- The closure simulator preserves alternative routes in all six tested scenarios.
+
+NOTE
+This report describes an earlier single-file version. The current modular v2 suite and its results are documented in docs/testing.md.
