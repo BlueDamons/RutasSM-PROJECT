@@ -1,5 +1,6 @@
 """SQLAlchemy engine and session factory for the Supabase database."""
 
+from collections.abc import Iterator
 from typing import Any, TypeAlias
 
 from sqlalchemy import Engine, create_engine
@@ -39,3 +40,12 @@ def get_session() -> SessionMaker:
     if _session_factory is None:
         _session_factory = sessionmaker(bind=make_engine(load_settings().database_url))
     return _session_factory
+
+
+def get_db() -> Iterator[Session]:
+    """Yield one SQLAlchemy session per request and always close it."""
+    session = get_session()()
+    try:
+        yield session
+    finally:
+        session.close()
