@@ -1,0 +1,2707 @@
+{
+  "categories": [
+    {
+      "id": "facultades",
+      "name": "Facultades",
+      "slug": "facultades",
+      "icon": null,
+      "parent_id": null,
+      "sort_order": 0
+    },
+    {
+      "id": "lugares",
+      "name": "Lugares",
+      "slug": "lugares",
+      "icon": null,
+      "parent_id": null,
+      "sort_order": 1
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios",
+      "slug": "servicios",
+      "icon": null,
+      "parent_id": null,
+      "sort_order": 2
+    },
+    {
+      "id": "accesos",
+      "name": "Accesos",
+      "slug": "accesos",
+      "icon": null,
+      "parent_id": null,
+      "sort_order": 3
+    }
+  ],
+  "places": [
+    {
+      "id": "mat",
+      "name": "Facultad de Ciencias Matemáticas",
+      "normalized_name": "facultad de ciencias matematicas",
+      "short_name": "CCMM",
+      "category_id": "facultades",
+      "lat": -12.06033073769272,
+      "lng": -77.08206930876248,
+      "icon": "➗",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "qui",
+      "name": "Facultad de Química e Ing. Química",
+      "normalized_name": "facultad de quimica e ing. quimica",
+      "short_name": "Química",
+      "category_id": "facultades",
+      "lat": -12.060269261047916,
+      "lng": -77.08367980893114,
+      "icon": "⚗️",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "ind",
+      "name": "Facultad de Ingeniería Industrial",
+      "normalized_name": "facultad de ingenieria industrial",
+      "short_name": "Industrial",
+      "category_id": "facultades",
+      "lat": -12.05979044168939,
+      "lng": -77.08101475736547,
+      "icon": "⚙️",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "der",
+      "name": "Facultad de Derecho y Cs. Políticas",
+      "normalized_name": "facultad de derecho y cs. politicas",
+      "short_name": "Derecho",
+      "category_id": "facultades",
+      "lat": -12.058457016178801,
+      "lng": -77.08072346103854,
+      "icon": "⚖️",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "soc",
+      "name": "Facultad de Ciencias Sociales",
+      "normalized_name": "facultad de ciencias sociales",
+      "short_name": "Sociales",
+      "category_id": "facultades",
+      "lat": -12.05801689201402,
+      "lng": -77.08167203500615,
+      "icon": "👥",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "adm",
+      "name": "Facultad de Ciencias Administrativas",
+      "normalized_name": "facultad de ciencias administrativas",
+      "short_name": "Administrativas",
+      "category_id": "facultades",
+      "lat": -12.057653055172262,
+      "lng": -77.08148551687623,
+      "icon": "📊",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "est",
+      "name": "Estadio de la Universidad",
+      "normalized_name": "estadio de la universidad",
+      "short_name": "Estadio",
+      "category_id": "lugares",
+      "lat": -12.057402917111627,
+      "lng": -77.0832528707949,
+      "icon": "🏟️",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "edu",
+      "name": "Facultad de Educación",
+      "normalized_name": "facultad de educacion",
+      "short_name": "Educación",
+      "category_id": "facultades",
+      "lat": -12.054531618206415,
+      "lng": -77.08473999140207,
+      "icon": "🎓",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "zul",
+      "name": "Biblioteca Pedro Zulen",
+      "normalized_name": "biblioteca pedro zulen",
+      "short_name": "Biblioteca",
+      "category_id": "servicios",
+      "lat": -12.055711061437478,
+      "lng": -77.08584978487283,
+      "icon": "📚",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "hua",
+      "name": "Huaca San Marcos",
+      "normalized_name": "huaca san marcos",
+      "short_name": "Huaca",
+      "category_id": "lugares",
+      "lat": -12.06011570700252,
+      "lng": -77.08651450619321,
+      "icon": "🏺",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "geo",
+      "name": "Facultad de Ingeniería Geológica",
+      "normalized_name": "facultad de ingenieria geologica",
+      "short_name": "Geológica",
+      "category_id": "facultades",
+      "lat": -12.06058421278241,
+      "lng": -77.08482667050951,
+      "icon": "⛏️",
+      "verified": true,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "met",
+      "name": "E.P. Ingeniería Metalúrgica",
+      "normalized_name": "e.p. ingenieria metalurgica",
+      "short_name": "Metalúrgica",
+      "category_id": "facultades",
+      "lat": -12.06041861,
+      "lng": -77.08246337,
+      "icon": "🔩",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "qant",
+      "name": "Fac. Química e Ing. Química – Pabellón Antiguo",
+      "normalized_name": "fac. quimica e ing. quimica – pabellon antiguo",
+      "short_name": "Química antiguo",
+      "category_id": "facultades",
+      "lat": -12.06044121,
+      "lng": -77.08373621,
+      "icon": "⚗️",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "bio",
+      "name": "Facultad de Ciencias Biológicas",
+      "normalized_name": "facultad de ciencias biologicas",
+      "short_name": "Biológicas",
+      "category_id": "facultades",
+      "lat": -12.06042973,
+      "lng": -77.08156206,
+      "icon": "🧬",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "fis",
+      "name": "Facultad de Ciencias Físicas",
+      "normalized_name": "facultad de ciencias fisicas",
+      "short_name": "Físicas",
+      "category_id": "facultades",
+      "lat": -12.06016368,
+      "lng": -77.08185861,
+      "icon": "⚛️",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "eco",
+      "name": "Fac. Ciencias Económicas y Ciencias Contables",
+      "normalized_name": "fac. ciencias economicas y ciencias contables",
+      "short_name": "Económicas / Contables",
+      "category_id": "facultades",
+      "lat": -12.05920587,
+      "lng": -77.08063329,
+      "icon": "📊",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "let",
+      "name": "Facultad de Letras y Ciencias Humanas",
+      "normalized_name": "facultad de letras y ciencias humanas",
+      "short_name": "Letras",
+      "category_id": "facultades",
+      "lat": -12.05749539,
+      "lng": -77.08132975,
+      "icon": "📖",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "cli",
+      "name": "Clínica Universitaria",
+      "normalized_name": "clinica universitaria",
+      "short_name": "Clínica",
+      "category_id": "servicios",
+      "lat": -12.05685094,
+      "lng": -77.08017989,
+      "icon": "🏥",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "edf",
+      "name": "E.P. Educación Física",
+      "normalized_name": "e.p. educacion fisica",
+      "short_name": "Educación Física",
+      "category_id": "lugares",
+      "lat": -12.055408,
+      "lng": -77.0837197,
+      "icon": "🏃",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "geo2",
+      "name": "E.P. Geografía e Ingeniería Geográfica",
+      "normalized_name": "e.p. geografia e ingenieria geografica",
+      "short_name": "Geografía",
+      "category_id": "facultades",
+      "lat": -12.05577897,
+      "lng": -77.0847472,
+      "icon": "🌎",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "odo",
+      "name": "Facultad de Odontología",
+      "normalized_name": "facultad de odontologia",
+      "short_name": "Odontología",
+      "category_id": "facultades",
+      "lat": -12.05480619,
+      "lng": -77.08497052,
+      "icon": "🦷",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "econ2",
+      "name": "Facultad de Ciencias Económicas – Pabellón Nuevo",
+      "normalized_name": "facultad de ciencias economicas – pabellon nuevo",
+      "short_name": "Económicas nuevo",
+      "category_id": "facultades",
+      "lat": -12.05412347,
+      "lng": -77.08472101,
+      "icon": "📈",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "sis",
+      "name": "Facultad de Ingeniería de Sistemas",
+      "normalized_name": "facultad de ingenieria de sistemas",
+      "short_name": "Sistemas",
+      "category_id": "facultades",
+      "lat": -12.05377209,
+      "lng": -77.08403234,
+      "icon": "💻",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "pre",
+      "name": "Centro Preuniversitario",
+      "normalized_name": "centro preuniversitario",
+      "short_name": "Preuniversitario",
+      "category_id": "servicios",
+      "lat": -12.05322969,
+      "lng": -77.08404541,
+      "icon": "🏫",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "min",
+      "name": "E.P. Ingeniería de Minas",
+      "normalized_name": "e.p. ingenieria de minas",
+      "short_name": "Minas",
+      "category_id": "facultades",
+      "lat": -12.05367568,
+      "lng": -77.08547811,
+      "icon": "⛏️",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "psi",
+      "name": "Facultad de Psicología",
+      "normalized_name": "facultad de psicologia",
+      "short_name": "Psicología",
+      "category_id": "facultades",
+      "lat": -12.05324887,
+      "lng": -77.08512491,
+      "icon": "🧠",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "ele",
+      "name": "Fac. Ingeniería Electrónica y Eléctrica – Pabellón Nuevo",
+      "normalized_name": "fac. ingenieria electronica y electrica – pabellon nuevo",
+      "short_name": "Electrónica",
+      "category_id": "facultades",
+      "lat": -12.0562005,
+      "lng": -77.08556716,
+      "icon": "🔌",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "civil",
+      "name": "E.P. Ingeniería Civil",
+      "normalized_name": "e.p. ingenieria civil",
+      "short_name": "Civil",
+      "category_id": "facultades",
+      "lat": -12.05592145,
+      "lng": -77.08589546,
+      "icon": "🏗️",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "mec",
+      "name": "E.P. Ingeniería Mecánica de Fluidos – Pabellón Nuevo",
+      "normalized_name": "e.p. ingenieria mecanica de fluidos – pabellon nuevo",
+      "short_name": "Mecánica de Fluidos",
+      "category_id": "facultades",
+      "lat": -12.05623996,
+      "lng": -77.08626093,
+      "icon": "⚙️",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "pos",
+      "name": "Escuela de Posgrado",
+      "normalized_name": "escuela de posgrado",
+      "short_name": "Posgrado",
+      "category_id": "servicios",
+      "lat": -12.0532707,
+      "lng": -77.08406296,
+      "icon": "🎓",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "oca",
+      "name": "Oficina Central de Admisión (OCA)",
+      "normalized_name": "oficina central de admision (oca)",
+      "short_name": "OCA",
+      "category_id": "servicios",
+      "lat": -12.05300322,
+      "lng": -77.08427895,
+      "icon": "📝",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p1",
+      "name": "Puerta 1 – Av. Venezuela",
+      "normalized_name": "puerta 1 – av. venezuela",
+      "short_name": "Puerta 1",
+      "category_id": "accesos",
+      "lat": -12.06112213,
+      "lng": -77.0861755,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p2",
+      "name": "Puerta 2 – Av. Universitaria",
+      "normalized_name": "puerta 2 – av. universitaria",
+      "short_name": "Puerta 2",
+      "category_id": "accesos",
+      "lat": -12.06039968,
+      "lng": -77.07987031,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p3",
+      "name": "Puerta 3 – Av. Universitaria",
+      "normalized_name": "puerta 3 – av. universitaria",
+      "short_name": "Puerta 3",
+      "category_id": "accesos",
+      "lat": -12.05815849,
+      "lng": -77.07971075,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p7",
+      "name": "Puerta 7 – Av. Germán Amézaga",
+      "normalized_name": "puerta 7 – av. german amezaga",
+      "short_name": "Puerta 7",
+      "category_id": "accesos",
+      "lat": -12.05489144,
+      "lng": -77.08289639,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p7a",
+      "name": "Puerta 7A – Av. Germán Amézaga",
+      "normalized_name": "puerta 7a – av. german amezaga",
+      "short_name": "Puerta 7A",
+      "category_id": "accesos",
+      "lat": -12.05299533,
+      "lng": -77.08307104,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "p8",
+      "name": "Puerta 8 – Av. Óscar R. Benavides",
+      "normalized_name": "puerta 8 – av. oscar r. benavides",
+      "short_name": "Puerta 8",
+      "category_id": "accesos",
+      "lat": -12.05298613,
+      "lng": -77.08637159,
+      "icon": "🚪",
+      "verified": false,
+      "active": true,
+      "source": "dataset",
+      "related_place_id": null
+    },
+    {
+      "id": "tubos",
+      "name": "Los Tubos",
+      "normalized_name": "los tubos",
+      "short_name": "Tubos",
+      "category_id": "lugares",
+      "lat": -12.06033073769272,
+      "lng": -77.08206930876248,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "mat"
+    },
+    {
+      "id": "bosque_letras",
+      "name": "Bosque de Letras",
+      "normalized_name": "bosque de letras",
+      "short_name": "Bosque de letras",
+      "category_id": "lugares",
+      "lat": -12.05749539,
+      "lng": -77.08132975,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "let"
+    },
+    {
+      "id": "bienestar",
+      "name": "Bienestar Universitario",
+      "normalized_name": "bienestar universitario",
+      "short_name": "Bienestar",
+      "category_id": "servicios",
+      "lat": -12.057653055172262,
+      "lng": -77.08148551687623,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "adm"
+    },
+    {
+      "id": "decanato_mat",
+      "name": "Decanato de Facultad de Ciencias Matemáticas",
+      "normalized_name": "decanato de facultad de ciencias matematicas",
+      "short_name": "Decanato CCMM",
+      "category_id": "facultades",
+      "lat": -12.06033073769272,
+      "lng": -77.08206930876248,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "mat"
+    },
+    {
+      "id": "decanato_qui",
+      "name": "Decanato de Facultad de Química e Ing. Química",
+      "normalized_name": "decanato de facultad de quimica e ing. quimica",
+      "short_name": "Decanato Química",
+      "category_id": "facultades",
+      "lat": -12.060269261047916,
+      "lng": -77.08367980893114,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "qui"
+    },
+    {
+      "id": "decanato_ind",
+      "name": "Decanato de Facultad de Ingeniería Industrial",
+      "normalized_name": "decanato de facultad de ingenieria industrial",
+      "short_name": "Decanato Industrial",
+      "category_id": "facultades",
+      "lat": -12.05979044168939,
+      "lng": -77.08101475736547,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "ind"
+    },
+    {
+      "id": "decanato_der",
+      "name": "Decanato de Facultad de Derecho y Cs. Políticas",
+      "normalized_name": "decanato de facultad de derecho y cs. politicas",
+      "short_name": "Decanato Derecho",
+      "category_id": "facultades",
+      "lat": -12.058457016178801,
+      "lng": -77.08072346103854,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "der"
+    },
+    {
+      "id": "decanato_soc",
+      "name": "Decanato de Facultad de Ciencias Sociales",
+      "normalized_name": "decanato de facultad de ciencias sociales",
+      "short_name": "Decanato Sociales",
+      "category_id": "facultades",
+      "lat": -12.05801689201402,
+      "lng": -77.08167203500615,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "soc"
+    },
+    {
+      "id": "decanato_adm",
+      "name": "Decanato de Facultad de Ciencias Administrativas",
+      "normalized_name": "decanato de facultad de ciencias administrativas",
+      "short_name": "Decanato Administrativas",
+      "category_id": "facultades",
+      "lat": -12.057653055172262,
+      "lng": -77.08148551687623,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "adm"
+    },
+    {
+      "id": "decanato_edu",
+      "name": "Decanato de Facultad de Educación",
+      "normalized_name": "decanato de facultad de educacion",
+      "short_name": "Decanato Educación",
+      "category_id": "facultades",
+      "lat": -12.054531618206415,
+      "lng": -77.08473999140207,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "edu"
+    },
+    {
+      "id": "decanato_geo",
+      "name": "Decanato de Facultad de Ingeniería Geológica",
+      "normalized_name": "decanato de facultad de ingenieria geologica",
+      "short_name": "Decanato Geológica",
+      "category_id": "facultades",
+      "lat": -12.06058421278241,
+      "lng": -77.08482667050951,
+      "icon": null,
+      "verified": false,
+      "active": true,
+      "source": "new",
+      "related_place_id": "geo"
+    }
+  ],
+  "aliases": [
+    {
+      "place_id": "mat",
+      "alias": "CCMM",
+      "normalized_alias": "ccmm",
+      "kind": "formal"
+    },
+    {
+      "place_id": "qui",
+      "alias": "Química",
+      "normalized_alias": "quimica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "ind",
+      "alias": "Industrial",
+      "normalized_alias": "industrial",
+      "kind": "formal"
+    },
+    {
+      "place_id": "der",
+      "alias": "Derecho",
+      "normalized_alias": "derecho",
+      "kind": "formal"
+    },
+    {
+      "place_id": "soc",
+      "alias": "Sociales",
+      "normalized_alias": "sociales",
+      "kind": "formal"
+    },
+    {
+      "place_id": "adm",
+      "alias": "Administrativas",
+      "normalized_alias": "administrativas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "est",
+      "alias": "Estadio",
+      "normalized_alias": "estadio",
+      "kind": "formal"
+    },
+    {
+      "place_id": "edu",
+      "alias": "Educación",
+      "normalized_alias": "educacion",
+      "kind": "formal"
+    },
+    {
+      "place_id": "zul",
+      "alias": "Biblioteca",
+      "normalized_alias": "biblioteca",
+      "kind": "formal"
+    },
+    {
+      "place_id": "hua",
+      "alias": "Huaca",
+      "normalized_alias": "huaca",
+      "kind": "formal"
+    },
+    {
+      "place_id": "geo",
+      "alias": "Geológica",
+      "normalized_alias": "geologica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "met",
+      "alias": "Metalúrgica",
+      "normalized_alias": "metalurgica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "qant",
+      "alias": "Química antiguo",
+      "normalized_alias": "quimica antiguo",
+      "kind": "formal"
+    },
+    {
+      "place_id": "bio",
+      "alias": "Biológicas",
+      "normalized_alias": "biologicas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "fis",
+      "alias": "Físicas",
+      "normalized_alias": "fisicas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "eco",
+      "alias": "Económicas / Contables",
+      "normalized_alias": "economicas / contables",
+      "kind": "formal"
+    },
+    {
+      "place_id": "let",
+      "alias": "Letras",
+      "normalized_alias": "letras",
+      "kind": "formal"
+    },
+    {
+      "place_id": "cli",
+      "alias": "Clínica",
+      "normalized_alias": "clinica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "edf",
+      "alias": "Educación Física",
+      "normalized_alias": "educacion fisica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "geo2",
+      "alias": "Geografía",
+      "normalized_alias": "geografia",
+      "kind": "formal"
+    },
+    {
+      "place_id": "odo",
+      "alias": "Odontología",
+      "normalized_alias": "odontologia",
+      "kind": "formal"
+    },
+    {
+      "place_id": "econ2",
+      "alias": "Económicas nuevo",
+      "normalized_alias": "economicas nuevo",
+      "kind": "formal"
+    },
+    {
+      "place_id": "sis",
+      "alias": "Sistemas",
+      "normalized_alias": "sistemas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "pre",
+      "alias": "Preuniversitario",
+      "normalized_alias": "preuniversitario",
+      "kind": "formal"
+    },
+    {
+      "place_id": "min",
+      "alias": "Minas",
+      "normalized_alias": "minas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "psi",
+      "alias": "Psicología",
+      "normalized_alias": "psicologia",
+      "kind": "formal"
+    },
+    {
+      "place_id": "ele",
+      "alias": "Electrónica",
+      "normalized_alias": "electronica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "civil",
+      "alias": "Civil",
+      "normalized_alias": "civil",
+      "kind": "formal"
+    },
+    {
+      "place_id": "mec",
+      "alias": "Mecánica de Fluidos",
+      "normalized_alias": "mecanica de fluidos",
+      "kind": "formal"
+    },
+    {
+      "place_id": "pos",
+      "alias": "Posgrado",
+      "normalized_alias": "posgrado",
+      "kind": "formal"
+    },
+    {
+      "place_id": "oca",
+      "alias": "OCA",
+      "normalized_alias": "oca",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p1",
+      "alias": "Puerta 1",
+      "normalized_alias": "puerta 1",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p2",
+      "alias": "Puerta 2",
+      "normalized_alias": "puerta 2",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p3",
+      "alias": "Puerta 3",
+      "normalized_alias": "puerta 3",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p7",
+      "alias": "Puerta 7",
+      "normalized_alias": "puerta 7",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p7a",
+      "alias": "Puerta 7A",
+      "normalized_alias": "puerta 7a",
+      "kind": "formal"
+    },
+    {
+      "place_id": "p8",
+      "alias": "Puerta 8",
+      "normalized_alias": "puerta 8",
+      "kind": "formal"
+    },
+    {
+      "place_id": "tubos",
+      "alias": "Tubos",
+      "normalized_alias": "tubos",
+      "kind": "formal"
+    },
+    {
+      "place_id": "tubos",
+      "alias": "los tubos",
+      "normalized_alias": "los tubos",
+      "kind": "student"
+    },
+    {
+      "place_id": "bosque_letras",
+      "alias": "Bosque de letras",
+      "normalized_alias": "bosque de letras",
+      "kind": "formal"
+    },
+    {
+      "place_id": "bosque_letras",
+      "alias": "el bosque de letras",
+      "normalized_alias": "el bosque de letras",
+      "kind": "student"
+    },
+    {
+      "place_id": "bienestar",
+      "alias": "Bienestar",
+      "normalized_alias": "bienestar",
+      "kind": "formal"
+    },
+    {
+      "place_id": "bienestar",
+      "alias": "bienestar universitario",
+      "normalized_alias": "bienestar universitario",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_mat",
+      "alias": "Decanato CCMM",
+      "normalized_alias": "decanato ccmm",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_mat",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_qui",
+      "alias": "Decanato Química",
+      "normalized_alias": "decanato quimica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_qui",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_ind",
+      "alias": "Decanato Industrial",
+      "normalized_alias": "decanato industrial",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_ind",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_der",
+      "alias": "Decanato Derecho",
+      "normalized_alias": "decanato derecho",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_der",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_soc",
+      "alias": "Decanato Sociales",
+      "normalized_alias": "decanato sociales",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_soc",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_adm",
+      "alias": "Decanato Administrativas",
+      "normalized_alias": "decanato administrativas",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_adm",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_edu",
+      "alias": "Decanato Educación",
+      "normalized_alias": "decanato educacion",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_edu",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    },
+    {
+      "place_id": "decanato_geo",
+      "alias": "Decanato Geológica",
+      "normalized_alias": "decanato geologica",
+      "kind": "formal"
+    },
+    {
+      "place_id": "decanato_geo",
+      "alias": "decanato",
+      "normalized_alias": "decanato",
+      "kind": "student"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mat",
+      "place_id": "mat",
+      "x": 536.9522757657819,
+      "y": 700.1795888147793,
+      "label": "Facultad de Ciencias Matemáticas",
+      "is_poi": true
+    },
+    {
+      "id": "qui",
+      "place_id": "qui",
+      "x": 361.56880739951305,
+      "y": 693.3802718994393,
+      "label": "Facultad de Química e Ing. Química",
+      "is_poi": true
+    },
+    {
+      "id": "ind",
+      "place_id": "ind",
+      "x": 651.7929229011074,
+      "y": 640.422850846549,
+      "label": "Facultad de Ingeniería Industrial",
+      "is_poi": true
+    },
+    {
+      "id": "der",
+      "place_id": "der",
+      "x": 683.5150929028089,
+      "y": 492.94598937537944,
+      "label": "Facultad de Derecho y Cs. Políticas",
+      "is_poi": true
+    },
+    {
+      "id": "soc",
+      "place_id": "soc",
+      "x": 580.2153878306058,
+      "y": 444.2682567506122,
+      "label": "Facultad de Ciencias Sociales",
+      "is_poi": true
+    },
+    {
+      "id": "adm",
+      "place_id": "adm",
+      "x": 600.5272121791463,
+      "y": 404.0279020521034,
+      "label": "Facultad de Ciencias Administrativas",
+      "is_poi": true
+    },
+    {
+      "id": "est",
+      "place_id": "est",
+      "x": 408.0623704364186,
+      "y": 376.3626325459452,
+      "label": "Estadio de la Universidad",
+      "is_poi": true
+    },
+    {
+      "id": "edu",
+      "place_id": "edu",
+      "x": 246.11493631448838,
+      "y": 58.79697362945073,
+      "label": "Facultad de Educación",
+      "is_poi": true
+    },
+    {
+      "id": "zul",
+      "place_id": "zul",
+      "x": 125.25842734865051,
+      "y": 189.243394985019,
+      "label": "Biblioteca Pedro Zulen",
+      "is_poi": true
+    },
+    {
+      "id": "hua",
+      "place_id": "hua",
+      "x": 52.87027555966972,
+      "y": 676.397194478707,
+      "label": "Huaca San Marcos",
+      "is_poi": true
+    },
+    {
+      "id": "geo",
+      "place_id": "geo",
+      "x": 236.6755815142625,
+      "y": 728.2139337346017,
+      "label": "Facultad de Ingeniería Geológica",
+      "is_poi": true
+    },
+    {
+      "id": "met",
+      "place_id": "met",
+      "x": 494.03900700043977,
+      "y": 709.8982659998885,
+      "label": "E.P. Ingeniería Metalúrgica",
+      "is_poi": true
+    },
+    {
+      "id": "qant",
+      "place_id": "qant",
+      "x": 355.4267310005912,
+      "y": 712.3978260000218,
+      "label": "Fac. Química e Ing. Química – Pabellón Antiguo",
+      "is_poi": true
+    },
+    {
+      "id": "bio",
+      "place_id": "bio",
+      "x": 592.1916660007952,
+      "y": 711.1281379998796,
+      "label": "Facultad de Ciencias Biológicas",
+      "is_poi": true
+    },
+    {
+      "id": "fis",
+      "place_id": "fis",
+      "x": 559.8973710006192,
+      "y": 681.7030080000251,
+      "label": "Facultad de Ciencias Físicas",
+      "is_poi": true
+    },
+    {
+      "id": "eco",
+      "place_id": "eco",
+      "x": 693.334719000967,
+      "y": 575.7692219999203,
+      "label": "Fac. Ciencias Económicas y Ciencias Contables",
+      "is_poi": true
+    },
+    {
+      "id": "let",
+      "place_id": "let",
+      "x": 617.4902250009296,
+      "y": 386.59013399993717,
+      "label": "Facultad de Letras y Ciencias Humanas",
+      "is_poi": true
+    },
+    {
+      "id": "cli",
+      "place_id": "cli",
+      "x": 742.7099790007304,
+      "y": 315.3139640000088,
+      "label": "Clínica Universitaria",
+      "is_poi": true
+    },
+    {
+      "id": "edf",
+      "place_id": "edf",
+      "x": 357.2246700000136,
+      "y": 155.72479999995926,
+      "label": "E.P. Educación Física",
+      "is_poi": true
+    },
+    {
+      "id": "geo2",
+      "place_id": "geo2",
+      "x": 245.32992000086438,
+      "y": 196.7540820000174,
+      "label": "E.P. Geografía e Ingeniería Geográfica",
+      "is_poi": true
+    },
+    {
+      "id": "odo",
+      "place_id": "odo",
+      "x": 221.01037200048665,
+      "y": 89.16461400005353,
+      "label": "Facultad de Odontología",
+      "is_poi": true
+    },
+    {
+      "id": "econ2",
+      "place_id": "econ2",
+      "x": 248.18201100084423,
+      "y": 13.655782000013872,
+      "label": "Facultad de Ciencias Económicas – Pabellón Nuevo",
+      "is_poi": true
+    },
+    {
+      "id": "sis",
+      "place_id": "sis",
+      "x": 323.1781740011044,
+      "y": -25.206845999950644,
+      "label": "Facultad de Ingeniería de Sistemas",
+      "is_poi": true
+    },
+    {
+      "id": "pre",
+      "place_id": "pre",
+      "x": 321.7548510001791,
+      "y": -85.19628600000573,
+      "label": "Centro Preuniversitario",
+      "is_poi": true
+    },
+    {
+      "id": "min",
+      "place_id": "min",
+      "x": 165.73382100070404,
+      "y": -35.869792000078604,
+      "label": "E.P. Ingeniería de Minas",
+      "is_poi": true
+    },
+    {
+      "id": "psi",
+      "place_id": "psi",
+      "x": 204.19730099985145,
+      "y": -83.07497800012769,
+      "label": "Facultad de Psicología",
+      "is_poi": true
+    },
+    {
+      "id": "ele",
+      "place_id": "ele",
+      "x": 156.0362760007365,
+      "y": 243.3752999998827,
+      "label": "Fac. Ingeniería Electrónica y Eléctrica – Pabellón Nuevo",
+      "is_poi": true
+    },
+    {
+      "id": "civil",
+      "place_id": "civil",
+      "x": 120.28440600000465,
+      "y": 212.51236999992534,
+      "label": "E.P. Ingeniería Civil",
+      "is_poi": true
+    },
+    {
+      "id": "mec",
+      "place_id": "mec",
+      "x": 80.48472300095,
+      "y": 247.7395759998817,
+      "label": "E.P. Ingeniería Mecánica de Fluidos – Pabellón Nuevo",
+      "is_poi": true
+    },
+    {
+      "id": "pos",
+      "place_id": "pos",
+      "x": 319.8436560006712,
+      "y": -80.66057999996801,
+      "label": "Escuela de Posgrado",
+      "is_poi": true
+    },
+    {
+      "id": "oca",
+      "place_id": "oca",
+      "x": 296.32234500056853,
+      "y": -110.24386799994197,
+      "label": "Oficina Central de Admisión (OCA)",
+      "is_poi": true
+    },
+    {
+      "id": "p1",
+      "place_id": "p1",
+      "x": 89.78805000079859,
+      "y": 787.7075779998961,
+      "label": "Puerta 1 – Av. Venezuela",
+      "is_poi": true
+    },
+    {
+      "id": "p2",
+      "place_id": "p2",
+      "x": 776.4232409999238,
+      "y": 707.8046079999407,
+      "label": "Puerta 2 – Av. Universitaria",
+      "is_poi": true
+    },
+    {
+      "id": "p3",
+      "place_id": "p3",
+      "x": 793.7993249999422,
+      "y": 459.92899400000164,
+      "label": "Puerta 3 – Av. Universitaria",
+      "is_poi": true
+    },
+    {
+      "id": "p7",
+      "place_id": "p7",
+      "x": 446.8831290001489,
+      "y": 98.59326400002075,
+      "label": "Puerta 7 – Av. Germán Amézaga",
+      "is_poi": true
+    },
+    {
+      "id": "p7a",
+      "place_id": "p7a",
+      "x": 427.86374400112237,
+      "y": -111.11650200004135,
+      "label": "Puerta 7A – Av. Germán Amézaga",
+      "is_poi": true
+    },
+    {
+      "id": "p8",
+      "place_id": "p8",
+      "x": 68.43384900048619,
+      "y": -112.13402199994782,
+      "label": "Puerta 8 – Av. Óscar R. Benavides",
+      "is_poi": true
+    },
+    {
+      "id": "g1",
+      "place_id": null,
+      "x": 718,
+      "y": 300,
+      "label": "Puerta de la Av. Amézaga",
+      "is_poi": false
+    },
+    {
+      "id": "g2",
+      "place_id": null,
+      "x": 470,
+      "y": 748,
+      "label": "Puerta de la Av. Venezuela",
+      "is_poi": false
+    },
+    {
+      "id": "am",
+      "place_id": null,
+      "x": 650,
+      "y": 330,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "j1",
+      "place_id": null,
+      "x": 650,
+      "y": 400,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "j2",
+      "place_id": null,
+      "x": 630,
+      "y": 480,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "j3",
+      "place_id": null,
+      "x": 640,
+      "y": 560,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "j4",
+      "place_id": null,
+      "x": 590,
+      "y": 650,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "jr",
+      "place_id": null,
+      "x": 560,
+      "y": 390,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "pk",
+      "place_id": null,
+      "x": 455,
+      "y": 690,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "js",
+      "place_id": null,
+      "x": 450,
+      "y": 600,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "jq",
+      "place_id": null,
+      "x": 355,
+      "y": 600,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "jw",
+      "place_id": null,
+      "x": 210,
+      "y": 300,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "jn",
+      "place_id": null,
+      "x": 190,
+      "y": 120,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "je",
+      "place_id": null,
+      "x": 330,
+      "y": 130,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "w1",
+      "place_id": null,
+      "x": 110,
+      "y": 400,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "w2",
+      "place_id": null,
+      "x": 90,
+      "y": 560,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r0",
+      "place_id": null,
+      "x": 523,
+      "y": 376,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r1",
+      "place_id": null,
+      "x": 507.5929214352104,
+      "y": 451,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r2",
+      "place_id": null,
+      "x": 465.5,
+      "y": 505.9038105676658,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r3",
+      "place_id": null,
+      "x": 408,
+      "y": 526,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r4",
+      "place_id": null,
+      "x": 350.5,
+      "y": 505.9038105676658,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r5",
+      "place_id": null,
+      "x": 308.4070785647896,
+      "y": 451,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r6",
+      "place_id": null,
+      "x": 293,
+      "y": 376,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r7",
+      "place_id": null,
+      "x": 308.4070785647895,
+      "y": 301.00000000000006,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r8",
+      "place_id": null,
+      "x": 350.49999999999994,
+      "y": 246.09618943233423,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r9",
+      "place_id": null,
+      "x": 408,
+      "y": 226,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r10",
+      "place_id": null,
+      "x": 465.5,
+      "y": 246.0961894323342,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "r11",
+      "place_id": null,
+      "x": 507.5929214352104,
+      "y": 300.99999999999994,
+      "label": null,
+      "is_poi": false
+    },
+    {
+      "id": "ac_met",
+      "place_id": null,
+      "x": 495.87990562872807,
+      "y": 695.077841050769,
+      "label": "Conexión peatonal a E.P. Ingeniería Metalúrgica",
+      "is_poi": false
+    },
+    {
+      "id": "ac_qant",
+      "place_id": null,
+      "x": 350.9487220630058,
+      "y": 696.3422937276877,
+      "label": "Conexión peatonal a Fac. Química e Ing. Química – Pabellón Antiguo",
+      "is_poi": false
+    },
+    {
+      "id": "ac_bio",
+      "place_id": null,
+      "x": 560.6397654471452,
+      "y": 677.7728124747225,
+      "label": "Conexión peatonal a Facultad de Ciencias Biológicas",
+      "is_poi": false
+    },
+    {
+      "id": "ac_fis",
+      "place_id": null,
+      "x": 558.2858909181947,
+      "y": 679.9994198869991,
+      "label": "Conexión peatonal a Facultad de Ciencias Físicas",
+      "is_poi": false
+    },
+    {
+      "id": "ac_let",
+      "place_id": null,
+      "x": 616.4148711106675,
+      "y": 396.2683190122964,
+      "label": "Conexión peatonal a Facultad de Letras y Ciencias Humanas",
+      "is_poi": false
+    },
+    {
+      "id": "ac_edf",
+      "place_id": null,
+      "x": 353.4158297176325,
+      "y": 158.81948272939388,
+      "label": "Conexión peatonal a E.P. Educación Física",
+      "is_poi": false
+    },
+    {
+      "id": "ac_geo2",
+      "place_id": null,
+      "x": 177.51751180920706,
+      "y": 133.3504613001225,
+      "label": "Conexión peatonal a E.P. Geografía e Ingeniería Geográfica",
+      "is_poi": false
+    },
+    {
+      "id": "ac_odo",
+      "place_id": null,
+      "x": 219.52259015243538,
+      "y": 87.80051832367663,
+      "label": "Conexión peatonal a Facultad de Odontología",
+      "is_poi": false
+    },
+    {
+      "id": "ac_sis",
+      "place_id": null,
+      "x": 249.4624775008611,
+      "y": 61.63842183128318,
+      "label": "Conexión peatonal a Facultad de Ingeniería de Sistemas",
+      "is_poi": false
+    },
+    {
+      "id": "ac_ele",
+      "place_id": null,
+      "x": 121.52028376831127,
+      "y": 240.87639962232345,
+      "label": "Conexión peatonal a Fac. Ingeniería Electrónica y Eléctrica – Pabellón Nuevo",
+      "is_poi": false
+    },
+    {
+      "id": "ac_civil",
+      "place_id": null,
+      "x": 123.5566408135278,
+      "y": 212.74927435301228,
+      "label": "Conexión peatonal a E.P. Ingeniería Civil",
+      "is_poi": false
+    },
+    {
+      "id": "ac_mec",
+      "place_id": null,
+      "x": 120.81202490687065,
+      "y": 250.6592055234966,
+      "label": "Conexión peatonal a E.P. Ingeniería Mecánica de Fluidos – Pabellón Nuevo",
+      "is_poi": false
+    },
+    {
+      "id": "ac_p1",
+      "place_id": null,
+      "x": 116.13943123004475,
+      "y": 694.2334659904899,
+      "label": "Conexión peatonal a Puerta 1 – Av. Venezuela",
+      "is_poi": false
+    },
+    {
+      "id": "ac_p7",
+      "place_id": null,
+      "x": 361.1074063835988,
+      "y": 168.28603862596773,
+      "label": "Conexión peatonal a Puerta 7 – Av. Germán Amézaga",
+      "is_poi": false
+    },
+    {
+      "id": "ac_p7a",
+      "place_id": null,
+      "x": 267.9246867116446,
+      "y": 77.30944968222897,
+      "label": "Conexión peatonal a Puerta 7A – Av. Germán Amézaga",
+      "is_poi": false
+    },
+    {
+      "id": "tubos",
+      "place_id": "tubos",
+      "x": 536.9522757657819,
+      "y": 700.1795888147793,
+      "label": "Los Tubos",
+      "is_poi": true
+    },
+    {
+      "id": "bosque_letras",
+      "place_id": "bosque_letras",
+      "x": 617.4902250009296,
+      "y": 386.59013399993717,
+      "label": "Bosque de Letras",
+      "is_poi": true
+    },
+    {
+      "id": "bienestar",
+      "place_id": "bienestar",
+      "x": 600.5272121791463,
+      "y": 404.0279020521034,
+      "label": "Bienestar Universitario",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_mat",
+      "place_id": "decanato_mat",
+      "x": 536.9522757657819,
+      "y": 700.1795888147793,
+      "label": "Decanato de Facultad de Ciencias Matemáticas",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_qui",
+      "place_id": "decanato_qui",
+      "x": 361.56880739951305,
+      "y": 693.3802718994393,
+      "label": "Decanato de Facultad de Química e Ing. Química",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_ind",
+      "place_id": "decanato_ind",
+      "x": 651.7929229011074,
+      "y": 640.422850846549,
+      "label": "Decanato de Facultad de Ingeniería Industrial",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_der",
+      "place_id": "decanato_der",
+      "x": 683.5150929028089,
+      "y": 492.94598937537944,
+      "label": "Decanato de Facultad de Derecho y Cs. Políticas",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_soc",
+      "place_id": "decanato_soc",
+      "x": 580.2153878306058,
+      "y": 444.2682567506122,
+      "label": "Decanato de Facultad de Ciencias Sociales",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_adm",
+      "place_id": "decanato_adm",
+      "x": 600.5272121791463,
+      "y": 404.0279020521034,
+      "label": "Decanato de Facultad de Ciencias Administrativas",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_edu",
+      "place_id": "decanato_edu",
+      "x": 246.11493631448838,
+      "y": 58.79697362945073,
+      "label": "Decanato de Facultad de Educación",
+      "is_poi": true
+    },
+    {
+      "id": "decanato_geo",
+      "place_id": "decanato_geo",
+      "x": 236.6755815142625,
+      "y": 728.2139337346017,
+      "label": "Decanato de Facultad de Ingeniería Geológica",
+      "is_poi": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "r0|r1",
+      "from_node": "r0",
+      "to_node": "r1",
+      "distance_m": 76.56616791966016,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r1|r2",
+      "from_node": "r1",
+      "to_node": "r2",
+      "distance_m": 69.18267449152951,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r2|r3",
+      "from_node": "r2",
+      "to_node": "r3",
+      "distance_m": 60.91064627550968,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r3|r4",
+      "from_node": "r3",
+      "to_node": "r4",
+      "distance_m": 60.91064627550968,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r4|r5",
+      "from_node": "r4",
+      "to_node": "r5",
+      "distance_m": 69.18267449152951,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r5|r6",
+      "from_node": "r5",
+      "to_node": "r6",
+      "distance_m": 76.56616791966016,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r6|r7",
+      "from_node": "r6",
+      "to_node": "r7",
+      "distance_m": 76.5661679196601,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r7|r8",
+      "from_node": "r7",
+      "to_node": "r8",
+      "distance_m": 69.18267449152954,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r8|r9",
+      "from_node": "r8",
+      "to_node": "r9",
+      "distance_m": 60.910646275509734,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r10|r9",
+      "from_node": "r9",
+      "to_node": "r10",
+      "distance_m": 60.91064627550968,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r10|r11",
+      "from_node": "r10",
+      "to_node": "r11",
+      "distance_m": 69.18267449152947,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r0|r11",
+      "from_node": "r11",
+      "to_node": "r0",
+      "distance_m": 76.56616791966022,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "am|g1",
+      "from_node": "g1",
+      "to_node": "am",
+      "distance_m": 74.32361670424818,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "am|j1",
+      "from_node": "am",
+      "to_node": "j1",
+      "distance_m": 70,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_let|j1",
+      "from_node": "j1",
+      "to_node": "ac_let",
+      "distance_m": 33.79180855632124,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_let|jr",
+      "from_node": "ac_let",
+      "to_node": "jr",
+      "distance_m": 56.76204282505292,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "jr|r0",
+      "from_node": "jr",
+      "to_node": "r0",
+      "distance_m": 39.56008088970496,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "adm|jr",
+      "from_node": "adm",
+      "to_node": "jr",
+      "distance_m": 42.88632606084313,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "adm|j1",
+      "from_node": "adm",
+      "to_node": "j1",
+      "distance_m": 49.63648587187198,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "j1|j2",
+      "from_node": "j1",
+      "to_node": "j2",
+      "distance_m": 82.46211251235322,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "der|j2",
+      "from_node": "j2",
+      "to_node": "der",
+      "distance_m": 55.05873054569731,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "j2|soc",
+      "from_node": "j2",
+      "to_node": "soc",
+      "distance_m": 61.28021772560185,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "adm|soc",
+      "from_node": "soc",
+      "to_node": "adm",
+      "distance_m": 45.07611734197792,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "j2|j3",
+      "from_node": "j2",
+      "to_node": "j3",
+      "distance_m": 80.62257748298549,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "j3|j4",
+      "from_node": "j3",
+      "to_node": "j4",
+      "distance_m": 102.95630140987001,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ind|j4",
+      "from_node": "j4",
+      "to_node": "ind",
+      "distance_m": 62.530689317883386,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_bio|j4",
+      "from_node": "j4",
+      "to_node": "ac_bio",
+      "distance_m": 40.414755792343335,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_bio|ac_fis",
+      "from_node": "ac_bio",
+      "to_node": "ac_fis",
+      "distance_m": 3.2401397911891583,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_fis|mat",
+      "from_node": "ac_fis",
+      "to_node": "mat",
+      "distance_m": 29.36600676675332,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_met|mat",
+      "from_node": "mat",
+      "to_node": "ac_met",
+      "distance_m": 41.38801056976205,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_met|pk",
+      "from_node": "ac_met",
+      "to_node": "pk",
+      "distance_m": 41.19406697511898,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "pk|qui",
+      "from_node": "pk",
+      "to_node": "qui",
+      "distance_m": 93.49232048068667,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "g2|pk",
+      "from_node": "pk",
+      "to_node": "g2",
+      "distance_m": 59.90826320300064,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "js|r3",
+      "from_node": "js",
+      "to_node": "r3",
+      "distance_m": 85.0881895447306,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "j4|js",
+      "from_node": "js",
+      "to_node": "j4",
+      "distance_m": 148.66068747318505,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "jq|qui",
+      "from_node": "qui",
+      "to_node": "jq",
+      "distance_m": 93.61102718518323,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "jq|r4",
+      "from_node": "jq",
+      "to_node": "r4",
+      "distance_m": 94.20373063571166,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_qant|qui",
+      "from_node": "qui",
+      "to_node": "ac_qant",
+      "distance_m": 11.025415450934995,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_qant|geo",
+      "from_node": "ac_qant",
+      "to_node": "geo",
+      "distance_m": 118.63453159853232,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_p1|geo",
+      "from_node": "geo",
+      "to_node": "ac_p1",
+      "distance_m": 125.23432322429882,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_p1|hua",
+      "from_node": "ac_p1",
+      "to_node": "hua",
+      "distance_m": 65.73521613780689,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "hua|w2",
+      "from_node": "hua",
+      "to_node": "w2",
+      "distance_m": 122.17578859794111,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "w1|w2",
+      "from_node": "w2",
+      "to_node": "w1",
+      "distance_m": 161.24515496597098,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_mec|w1",
+      "from_node": "w1",
+      "to_node": "ac_mec",
+      "distance_m": 149.73166925356847,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_ele|ac_mec",
+      "from_node": "ac_mec",
+      "to_node": "ac_ele",
+      "distance_m": 9.808410774169158,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_civil|ac_ele",
+      "from_node": "ac_ele",
+      "to_node": "ac_civil",
+      "distance_m": 28.200743357775618,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_civil|zul",
+      "from_node": "ac_civil",
+      "to_node": "zul",
+      "distance_m": 23.56740211125905,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "jw|w1",
+      "from_node": "w1",
+      "to_node": "jw",
+      "distance_m": 141.4213562373095,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_geo2|zul",
+      "from_node": "zul",
+      "to_node": "ac_geo2",
+      "distance_m": 76.51818048385508,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_geo2|jn",
+      "from_node": "ac_geo2",
+      "to_node": "jn",
+      "distance_m": 18.276961682931706,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_odo|jn",
+      "from_node": "jn",
+      "to_node": "ac_odo",
+      "distance_m": 43.68512274828307,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_odo|edu",
+      "from_node": "ac_odo",
+      "to_node": "edu",
+      "distance_m": 39.3491865129689,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_sis|edu",
+      "from_node": "edu",
+      "to_node": "ac_sis",
+      "distance_m": 4.390883724053571,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_p7a|ac_sis",
+      "from_node": "ac_sis",
+      "to_node": "ac_p7a",
+      "distance_m": 24.216405242063857,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_p7a|je",
+      "from_node": "ac_p7a",
+      "to_node": "je",
+      "distance_m": 81.42259276538076,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_edf|je",
+      "from_node": "je",
+      "to_node": "ac_edf",
+      "distance_m": 37.1330535527984,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_edf|ac_p7",
+      "from_node": "ac_edf",
+      "to_node": "ac_p7",
+      "distance_m": 12.197378085121176,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ac_p7|r9",
+      "from_node": "ac_p7",
+      "to_node": "r9",
+      "distance_m": 74.36273713061024,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "jw|r6",
+      "from_node": "r6",
+      "to_node": "jw",
+      "distance_m": 112.53888216967503,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "est|r0",
+      "from_node": "est",
+      "to_node": "r0",
+      "distance_m": 114.9382016218213,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "est|r6",
+      "from_node": "est",
+      "to_node": "r6",
+      "distance_m": 115.06294187448448,
+      "stairs": false,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "r1|soc",
+      "from_node": "soc",
+      "to_node": "r1",
+      "distance_m": 72.93379869803852,
+      "stairs": true,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "ind|j3",
+      "from_node": "j3",
+      "to_node": "ind",
+      "distance_m": 81.28288853650393,
+      "stairs": true,
+      "work": false,
+      "kind": "path"
+    },
+    {
+      "id": "js|pk",
+      "from_node": "pk",
+      "to_node": "js",
+      "distance_m": 90.13878188659973,
+      "stairs": false,
+      "work": true,
+      "kind": "path"
+    },
+    {
+      "id": "ac_met|met",
+      "from_node": "met",
+      "to_node": "ac_met",
+      "distance_m": 14.934319650794816,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_qant|qant",
+      "from_node": "qant",
+      "to_node": "ac_qant",
+      "distance_m": 16.668313669746528,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_bio|bio",
+      "from_node": "bio",
+      "to_node": "ac_bio",
+      "distance_m": 45.91405198233558,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_fis|fis",
+      "from_node": "fis",
+      "to_node": "ac_fis",
+      "distance_m": 2.345011836834529,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "eco|j3",
+      "from_node": "eco",
+      "to_node": "j3",
+      "distance_m": 55.61708922080405,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_let|let",
+      "from_node": "let",
+      "to_node": "ac_let",
+      "distance_m": 9.737743636118,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "cli|g1",
+      "from_node": "cli",
+      "to_node": "g1",
+      "distance_m": 29.070613265118848,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_edf|edf",
+      "from_node": "edf",
+      "to_node": "ac_edf",
+      "distance_m": 4.907578373551434,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_geo2|geo2",
+      "from_node": "geo2",
+      "to_node": "ac_geo2",
+      "distance_m": 92.83610193565913,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_odo|odo",
+      "from_node": "odo",
+      "to_node": "ac_odo",
+      "distance_m": 2.0184776049540454,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "econ2|edu",
+      "from_node": "econ2",
+      "to_node": "edu",
+      "distance_m": 45.18849388378101,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_sis|sis",
+      "from_node": "sis",
+      "to_node": "ac_sis",
+      "distance_m": 113.91270541601021,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|pre",
+      "from_node": "pre",
+      "to_node": "edu",
+      "distance_m": 162.6513311115978,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|min",
+      "from_node": "min",
+      "to_node": "edu",
+      "distance_m": 124.18905029769788,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|psi",
+      "from_node": "psi",
+      "to_node": "edu",
+      "distance_m": 147.93491409926304,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_ele|ele",
+      "from_node": "ele",
+      "to_node": "ac_ele",
+      "distance_m": 34.60633212124343,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_civil|civil",
+      "from_node": "civil",
+      "to_node": "ac_civil",
+      "distance_m": 3.280799345791276,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_mec|mec",
+      "from_node": "mec",
+      "to_node": "ac_mec",
+      "distance_m": 40.4328519346142,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|pos",
+      "from_node": "pos",
+      "to_node": "edu",
+      "distance_m": 157.74768895570523,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|oca",
+      "from_node": "oca",
+      "to_node": "edu",
+      "distance_m": 176.33941710730616,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_p1|p1",
+      "from_node": "p1",
+      "to_node": "ac_p1",
+      "distance_m": 97.11747993351189,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ind|p2",
+      "from_node": "p2",
+      "to_node": "ind",
+      "distance_m": 141.67927648915634,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "der|p3",
+      "from_node": "p3",
+      "to_node": "der",
+      "distance_m": 115.12051873090259,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_p7|p7",
+      "from_node": "p7",
+      "to_node": "ac_p7",
+      "distance_m": 110.51948889428682,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "ac_p7a|p7a",
+      "from_node": "p7a",
+      "to_node": "ac_p7a",
+      "distance_m": 247.15347724443635,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "edu|p8",
+      "from_node": "p8",
+      "to_node": "edu",
+      "distance_m": 246.5521730910996,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "mat|tubos",
+      "from_node": "mat",
+      "to_node": "tubos",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "bosque_letras|let",
+      "from_node": "let",
+      "to_node": "bosque_letras",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "adm|bienestar",
+      "from_node": "adm",
+      "to_node": "bienestar",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_mat|mat",
+      "from_node": "mat",
+      "to_node": "decanato_mat",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_qui|qui",
+      "from_node": "qui",
+      "to_node": "decanato_qui",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_ind|ind",
+      "from_node": "ind",
+      "to_node": "decanato_ind",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_der|der",
+      "from_node": "der",
+      "to_node": "decanato_der",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_soc|soc",
+      "from_node": "soc",
+      "to_node": "decanato_soc",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "adm|decanato_adm",
+      "from_node": "adm",
+      "to_node": "decanato_adm",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_edu|edu",
+      "from_node": "edu",
+      "to_node": "decanato_edu",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    },
+    {
+      "id": "decanato_geo|geo",
+      "from_node": "geo",
+      "to_node": "decanato_geo",
+      "distance_m": 0,
+      "stairs": false,
+      "work": false,
+      "kind": "access"
+    }
+  ]
+}
