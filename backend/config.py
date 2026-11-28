@@ -12,6 +12,7 @@ _ENV_NAMES = (
     "SUPABASE_SECRET_KEY",
     "SUPABASE_JWKS_URL",
     "DATABASE_URL",
+    "ADMIN_USER_IDS",
 )
 
 
@@ -24,6 +25,7 @@ class Settings:
     supabase_secret_key: str
     supabase_jwks_url: str
     database_url: str
+    admin_user_ids: str = ""
 
 
 def load_local_env(path: Path | None = None) -> None:
@@ -58,4 +60,5 @@ def load_settings() -> Settings:
         supabase_secret_key=os.environ.get("SUPABASE_SECRET_KEY", ""),
         supabase_jwks_url=os.environ.get("SUPABASE_JWKS_URL", ""),
         database_url=os.environ.get("DATABASE_URL", ""),
+        admin_user_ids=os.environ.get("ADMIN_USER_IDS", ""),
     )
