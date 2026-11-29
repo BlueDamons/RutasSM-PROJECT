@@ -2,127 +2,173 @@
 
 [![CI](https://github.com/BlueDamons/RutasSM-PROJECT/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueDamons/RutasSM-PROJECT/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
-[![Static app](https://img.shields.io/badge/app-static%20%2F%20no%20build-blue.svg)](index.html)
 
-**A zero-setup pedestrian navigation prototype for the UNMSM University City campus (Lima, Peru).**
+**Pedestrian navigation prototype for the UNMSM University City campus (Lima, Peru).**
 
-RutaSM helps a student, applicant or visitor answer one question quickly: *"How do I walk to this faculty from where I am?"* It searches 37 campus destinations, compares three route criteria, plans multi-stop trips, and simulates step-by-step walking guidance with optional Spanish voice prompts.
+RutaSM helps students, applicants and visitors find campus places and plan walking routes. The current repository contains a static browser client, a FastAPI backend, a Supabase PostgreSQL/PostGIS data layer, an offline snapshot fallback, and a Supabase-authenticated admin panel.
 
-> **Status:** research prototype. Coordinates and path connectors are approximate and require field validation before operational use. See [Cartography and data quality](docs/cartography.md).
+> **Status:** research prototype. The current seed contains 48 places derived from the original 37 POIs plus informal places and faculty decanatos. New locations are approximate until verified in the field. Charter targets such as 54 buildings, 600 POIs, sub-2-second routing, and WCAG 2.1 AA are goals, not claims of surveyed accuracy.
 
----
+The application UI and place names remain in Spanish because the end users are the UNMSM community. Repository documentation and code comments are in English.
 
-## Why it exists
+## What the current stack includes
 
-Commercial maps do not represent internal pedestrian paths, shortcuts, building entrances or temporary closures. UNMSM's own [Project Charter](https://github.com/BlueDamons/RutasSM-PROJECT) frames RutaSM as a campus-specific "Google Maps" built on graph theory and optimisation by the Faculty of Mathematical Sciences.
-
-This repository contains the **web prototype**: a real, usable application that demonstrates the routing engine and interaction model while the full mobile/backend platform described in the charter is planned.
-
-## Highlights
-
-- **No API key, no build step.** Leaflet with OpenStreetMap street tiles and Esri World Imagery satellite tiles.
-- **37 destinations** — faculties, services, gates and landmarks — with accent-tolerant search, category filters, favourites and recent destinations.
-- **Three optimal route criteria** computed with A*: fastest, shortest and stair-free accessible.
-- **Multi-stop planning** for up to six intermediate stops, ordered exactly with Held–Karp dynamic programming.
-- **Mobility profiles** (standard, reduced mobility, wheelchair) that change walking speed and stair access.
-- **Simulated walking navigation** with turn-by-turn instructions, progress, ETA and optional Spanish speech synthesis.
-- **Dynamic closures** that immediately recalculate routes around a blocked segment.
-- **Shareable routes** through URL state, e.g. `#/r/g1/edu/fast/standard?via=zul`.
-- **Local-only reports** for map issues, stored in the browser with an explicit "not sent to the university" notice.
-- **Accessible interface**: keyboard search navigation, visible focus states, ARIA labels and reduced-motion support.
-- **Automatically tested routing engine** with 456 optimality checks against a Dijkstra reference implementation.
-
-The interface is in Spanish because the end users are the UNMSM community. All code comments, documentation and repository metadata are in English.
+- **FastAPI backend** with OpenAPI docs at `/docs` and health/config endpoints.
+- **Supabase PostgreSQL/PostGIS** storage for categories, places, aliases, graph nodes/edges, closures, reports, analytics events and admin users.
+- **SQL search** with accent folding, category filtering, aliases, and exact-match-first ranking.
+- **Python routing engine** using A* with an admissible straight-line heuristic, Dijkstra reference tests, and exact Held–Karp ordering for up to six intermediate stops.
+- **Static browser client** served separately from the API. It calls the API first and falls back to the checked-in offline snapshot when the API is unavailable.
+- **Supabase Auth admin panel** at `/admin` for places, aliases, categories, closures and place photo URLs.
 
 ## Quick start
 
-Requirements: a browser and a local static server (ES modules do not load from `file://`).
+### 1. Configure environment variables
 
 ```bash
-git clone https://github.com/BlueDamons/RutasSM-PROJECT.git
-cd RutasSM-PROJECT
+cp .env.example .env
+# Fill in the placeholder values in .env
+```
+
+`.env.example` lists every supported variable name with empty values: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL`, `DATABASE_URL`, `ADMIN_USER_IDS`, `SUPABASE_STORAGE_BUCKET`. Never commit real credentials. The browser receives only public bootstrap values from `GET /api/config`; secret keys and database passwords stay on the backend.
+
+### 2. Install Python dependencies
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+### 3. Apply migrations and seed data
+
+```bash
+python -m alembic upgrade head
+python -m backend.seed
+```
+
+The seed is additive: it inserts missing catalogue/alias/graph rows and does not overwrite existing rows, so admin edits are preserved.
+
+### 4. Run the API
+
+```bash
+python -m uvicorn backend.app:app --port 8001
+```
+
+- OpenAPI docs: <http://127.0.0.1:8001/docs>
+- Admin panel: <http://127.0.0.1:8001/admin>
+- Health: <http://127.0.0.1:8001/api/health>
+
+### 5. Run the static frontend
+
+In a separate terminal:
+
+```bash
 python -m http.server 8000
 ```
 
-Open <http://localhost:8000>. No packages, environment variables, keys or database are required. Internet access is needed for the map tiles.
+Open <http://127.0.0.1:8000>. The frontend defaults to `window.RUTASM_API_BASE = "http://127.0.0.1:8001"` when no override is set. If the API is unavailable, the client falls back to the offline snapshot in `assets/campus-snapshot.js`.
 
-### Try it
+## API examples
 
-1. Type `educacion` in the search box and press **Enter**.
-2. Compare the **Fastest**, **Shortest** and **Accessible** alternatives in the bottom panel (the app labels appear in Spanish).
-3. Press **+ Parada**, add *Biblioteca Pedro Zulen*, and watch the optimal stop order.
-4. Press **🚧** to close a segment and see the route adapt.
-5. Press **Iniciar caminata** for simulated turn-by-turn guidance.
-6. Press **Compartir** to copy a URL that restores the same route.
+### Public catalogue and routing (`tubos`)
+
+Search for the informal place alias `tubos`:
+
+```bash
+curl "http://127.0.0.1:8001/api/places?q=tubos"
+```
+
+Get place detail:
+
+```bash
+curl "http://127.0.0.1:8001/api/places/tubos"
+```
+
+Compute a route:
+
+```bash
+curl -X POST "http://127.0.0.1:8001/api/routes" \
+  -H "Content-Type: application/json" \
+  -d '{"from":"g1","to":"tubos","mode":"fast","profile":"standard","via":[],"closures":[]}'
+```
+
+The route endpoint accepts optional `via` stops and request-scoped `closures`. Request closures are what-if inputs and are never persisted to the database.
+
+### Local admin auth flow
+
+1. Create or identify a Supabase Auth user in your Supabase project.
+2. Obtain an access token through Supabase Auth (for local/manual testing, the password grant can be used against your project's Auth endpoint with the publishable key). Do not store tokens in browser storage; the admin UI keeps the token in memory only.
+3. Call a protected admin endpoint with `Authorization: Bearer <access-token>`.
+
+Example:
+
+```bash
+curl "http://127.0.0.1:8001/api/admin/places" \
+  -H "Authorization: Bearer <SUPABASE_ACCESS_TOKEN>"
+```
+
+Admin authorization requires a verified Supabase JWT whose `sub` is in `ADMIN_USER_IDS` or an active `admin_users` row. If both allowlist sources are empty, the first authenticated user is provisioned as the initial admin (trust-on-first-use). This bootstrap behavior is intended for controlled local/setup use; configure `ADMIN_USER_IDS` for shared environments.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[assets/data.js<br/>campus graph + POIs] --> B[assets/router.js<br/>A*, Dijkstra, steps, multi-stop DP]
-    B --> C[assets/app.js<br/>UI state, Leaflet, navigation]
-    C --> D[index.html<br/>semantic interface]
-    E[assets/styles.css] --> D
-    F[tests/router.test.js] --> B
-    G[.github/workflows/ci.yml] --> F
+    Browser[Browser client\nindex.html + assets/*] -->|GET /api/config, /api/places, POST /api/routes| API[FastAPI\nbackend/app.py]
+    Browser -->|offline fallback| Snapshot[assets/campus-snapshot.js]
+    Browser -->|Supabase Auth session token| AdminUI[/admin\nadmin/index.html + admin/app.js/]
+    AdminUI -->|Bearer JWT| API
+    API -->|SQLAlchemy| DB[(Supabase PostgreSQL + PostGIS)]
+    API -->|JWT verification via JWKS| Auth[Supabase Auth]
+    AdminUI -->|authenticated upload| Storage[Supabase Storage]
+    API -->|public config only| Browser
 ```
 
-The routing engine is plain JavaScript with no DOM or mapping dependency, so the browser app and the Node.js test suite import the same code.
+The backend reads the graph from SQL on public routing calls so admin edits and authoritative closures take effect immediately. The browser keeps the same response shapes when using the offline snapshot.
+
+## Repository layout
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html` | Semantic, accessible markup and dialogs |
-| `assets/data.js` | Campus coordinates, POIs, graph construction, validation helpers |
-| `assets/router.js` | A* search, Dijkstra reference, turn-by-turn steps, stop optimisation |
-| `assets/app.js` | Map rendering, search, favourites, URL state, simulated navigation |
-| `assets/styles.css` | Responsive design system, focus states, reduced-motion rules |
-| `tests/router.test.js` | Node test suite for graph integrity and route optimality |
-| `docs/` | Design, architecture, cartography, testing and roadmap |
+| `backend/` | FastAPI app, config, DB session, models, schemas, routers, services, seed, snapshot export |
+| `migrations/` | Alembic migrations, including PostGIS/catalogue bootstrap |
+| `assets/` | Browser client, API client, offline snapshot, router/data modules, styles |
+| `admin/` | Supabase-authenticated admin UI served by FastAPI |
+| `tests/` | Node tests for browser router and API client fallback behavior |
+| `backend/tests/` | Python tests for config, models, seed, search, router, snapshot, API/auth |
+| `docs/` | Architecture, cartography, testing, roadmap, and historical product design notes |
 
-See [Architecture](docs/architecture.md) for details.
+## Data and scope notes
 
-## Routing model
-
-The campus is an undirected weighted graph `G = (V, E, w)`. For time-based modes:
-
-```text
-w(e) = d(e) / v + τ(e)
-```
-
-where `d(e)` is segment length in metres, `v` is the mobility-profile speed, and `τ(e) = 20 s` for stairs. The shortest-distance mode uses `w(e) = d(e)`.
-
-A* uses straight-line distance divided by the fastest possible walking speed as a heuristic. It is **admissible**, so the returned route is optimal. Stairs are excluded for the accessible mode and for reduced-mobility profiles. Openings, closures and accessibility constraints are applied before search.
-
-Multi-stop trips use pairwise shortest paths and Held–Karp dynamic programming (`O(n² · 2ⁿ)`, bounded to six stops) instead of enumerating every permutation at runtime.
+- **Seed size:** 48 places, 59 aliases, 4 categories, 91 graph nodes, 101 graph edges (derived from `backend/data/campus_seed.json`).
+- **Provenance:** original 37 POIs plus informal places and faculty decanatos. New locations are approximate until verified.
+- **Additive seed:** `python -m backend.seed` does not overwrite existing rows.
+- **Snapshot:** regenerate `assets/campus-snapshot.js` after graph/catalogue edits that should be available offline with `python -m backend.export_snapshot`.
+- **Photos:** configure `SUPABASE_STORAGE_BUCKET` and create the bucket in Supabase Storage with an authenticated upload policy for admin users. The admin UI uploads the file and stores the resulting URL in the place record.
+- **Privacy:** public routes do not require accounts. Analytics/report records are anonymous and should not include personal data.
 
 ## Testing
 
 ```bash
-node --test tests/router.test.js
+python -m pytest backend/tests -v
+node --check assets/data.js
+node --check assets/router.js
 node --check assets/app.js
+node --check assets/api.js
+node --check assets/campus-snapshot.js
+node --check admin/app.js
+node --check scripts/export_dataset.mjs
+node --test tests/router.test.js
+node --test tests/api.test.js
 ```
 
-The suite verifies graph connectivity, 456 A*-vs-Dijkstra optimality comparisons across modes, profiles and closures, stair exclusion, turn-by-turn output, exact multi-stop ordering and search normalisation. GitHub Actions runs it on every push and pull request. Details: [Testing](docs/testing.md).
+See [docs/testing.md](docs/testing.md) for the current automated suite and manual browser checks.
 
-## Data sources and limitations
+## Documentation
 
-- Street layer: © OpenStreetMap contributors. Satellite layer: Esri World Imagery (Esri, Maxar, Earthstar Geographics). The repository stores no tiles.
-- The first 11 POI coordinates were supplied directly; the remaining 26 were georeferenced visually from a campus sketch.
-- Approximate building/gate connectors are drawn as dashed orange segments and are labelled as estimates in the interface.
-- Times ignore traffic lights, crowding and gate opening hours. No indoor routing, QR positioning, offline package, backend, accounts or analytics are implemented in this prototype.
-
-See [Cartography and data quality](docs/cartography.md) and [Roadmap](docs/roadmap.md).
-
-## Relation to the Project Charter
-
-This prototype delivers an early, testable slice of charter deliverables D4 (routing engine and mathematical foundation) and D7 (web MVP). It intentionally stays dependency-light and privacy-preserving: no registration, no location history on a server, and no personal data collection. The remaining charter deliverables — PostGIS backend, FastAPI service, native app, indoor/QR navigation, offline package, admin panel, security audit and pilot — are tracked in the [roadmap](docs/roadmap.md).
-
-## Contributing
-
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue with a reproducible case, and keep new code covered by tests.
+- [Architecture](docs/architecture.md)
+- [Cartography and data quality](docs/cartography.md)
+- [Testing and verification](docs/testing.md)
+- [Roadmap](docs/roadmap.md)
+- [Product design history](docs/product-design.md)
 
 ## License
 
-Released under the [MIT License](LICENSE). Map data remains subject to the terms of its respective providers.
-
-**RutaSM · Faculty of Mathematical Sciences, Universidad Nacional Mayor de San Marcos.**
+Released under the [MIT License](LICENSE). Map/data providers retain their own terms.
