@@ -1,57 +1,45 @@
 # Cartography and data quality
 
-## Coordinate system
+## Current dataset
 
-The application uses a local planar approximation around the origin `[-12.0540, -77.0870]`:
+The current RutaSM seed is generated from the browser dataset plus additional directory records and stored in `backend/data/campus_seed.json`.
 
-```text
-x = (lng - lng₀) · 108 900
-y = (lat₀ - lat) · 110 600
+| Item | Count | Notes |
+| --- | ---: | --- |
+| Places | 48 | Active seeded place records |
+| Categories | 4 | Facultades, Lugares, Servicios, Accesos |
+| Aliases | 59 | Formal/informal/old names for search |
+| Graph nodes | 91 | POIs and junction nodes |
+| Graph edges | 101 | Walkable/path/access segments |
+| Verified places | 11 | Seed records marked verified |
+| Approximate places | 37 | Includes original visually georeferenced POIs, informal places, and faculty decanatos |
+
+Counts above are derived from `backend/data/campus_seed.json` and should be updated by regenerating data, not by hand-editing prose literals.
+
+## Provenance and uncertainty
+
+- The dataset includes the original 37 campus POIs plus informal places and faculty decanatos added for directory/search usefulness.
+- New locations are approximate until verified by field survey or authoritative cartography.
+- The place detail response exposes `approximate_location = !verified`; the UI should treat unverified places as orientation aids, not surveyed ground truth.
+- Coordinates use a local planar approximation for routing distances, as in the original prototype; this is adequate for campus-scale routing but not a substitute for surveyed geometry.
+
+## Graph and routing implications
+
+- Graph edges carry distance, stair, work/closure and kind metadata.
+- Accessibility-aware routing excludes stairs for `accessible` mode and for `reduced`/`wheelchair` profiles.
+- Authoritative closures live in the database; request closures are what-if inputs for a single route computation and are not persisted.
+- Admin-created places receive a routable graph node/access edge when coordinates are available, but those connector locations are still approximate until reviewed.
+
+## Seed behavior
+
+`python -m backend.seed` is additive: it inserts missing categories, places, aliases, nodes and edges. It does not overwrite existing rows, which preserves admin edits. After intentional graph/catalogue changes that should be available to the offline browser client, regenerate the snapshot:
+
+```bash
+python -m backend.export_snapshot
 ```
 
-The inverse transformation maps graph coordinates back to latitude/longitude for Leaflet. Across the roughly 1 km campus the error introduced by this approximation is far below the positional uncertainty of the source data.
+## Operational cautions
 
-## Points of interest
-
-| Group | Count | Provenance |
-| --- | --- | --- |
-| Supplied coordinates | 11 | Provided directly during development; treated as verified |
-| Visually georeferenced | 26 | Placed from a campus sketch, not a GNSS survey |
-| Total | 37 | Faculties, services, gates, sports and landmark destinations |
-
-The interface labels this distinction in **ℹ️ → Acerca de RutaSM**, and the dataset keeps a `verified` flag on every POI.
-
-## Pedestrian graph
-
-- 28 junctions model gates, intersections and a 12-node ring around the stadium.
-- 64 base path segments plus 26 approximate connectors make 90 edges.
-- Two segments are marked as stairs; they are excluded from accessible routes.
-- One segment is marked as a temporary work closure and can be toggled in the UI.
-
-A visually placed POI is projected onto the nearest non-stair segment. That segment is split at the projection point so topology and weights remain correct. The connector is drawn dashed and orange. **It is an estimate, not a surveyed path.**
-
-## What the data can and cannot support
-
-The prototype is suitable for:
-
-- Demonstrating the routing algorithm and interface.
-- Comparing route criteria and mobility constraints.
-- Finding the general location of a faculty, gate or service.
-
-It is **not** suitable for:
-
-- Turn-by-turn use without field validation of paths and entrances.
-- Verified step-free routing (ramps and slopes have not been surveyed).
-- Indoor navigation, floor numbers or opening hours.
-- Emergency or accessibility-critical decisions.
-
-## Updating the data
-
-1. Edit the corresponding record in `assets/data.js` (coordinate, label or category).
-2. If you add a POI, append it to `RAW_POI` and add its category to `CATEGORY_BY_ID`; the projection logic will connect it automatically.
-3. Run `node --test tests/router.test.js`. The suite checks graph connectivity and updates to the expected POI count should be reflected in the test.
-4. Update this document and the About dialog description when data provenance changes.
-
-## Map tiles
-
-The repository stores no tiles. The street layer is © OpenStreetMap contributors; the satellite layer is Esri World Imagery (Esri, Maxar, Earthstar Geographics). Attribution is always visible in the map corner.
+- Do not present the current dataset as surveyed campus cartography.
+- Do not claim complete campus coverage, indoor routing, accessibility certification, or real-time closure accuracy.
+- Charter targets (54 buildings, 600 POIs, sub-2-second routing, WCAG 2.1 AA) are planning goals and must be reported as such until measured and validated.
