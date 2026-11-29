@@ -13,6 +13,7 @@ _ENV_NAMES = (
     "SUPABASE_JWKS_URL",
     "DATABASE_URL",
     "ADMIN_USER_IDS",
+    "SUPABASE_STORAGE_BUCKET",
 )
 
 
@@ -26,6 +27,7 @@ class Settings:
     supabase_jwks_url: str
     database_url: str
     admin_user_ids: str = ""
+    storage_bucket: str = "place-photos"
 
 
 def load_local_env(path: Path | None = None) -> None:
@@ -61,4 +63,5 @@ def load_settings() -> Settings:
         supabase_jwks_url=os.environ.get("SUPABASE_JWKS_URL", ""),
         database_url=os.environ.get("DATABASE_URL", ""),
         admin_user_ids=os.environ.get("ADMIN_USER_IDS", ""),
+        storage_bucket=os.environ.get("SUPABASE_STORAGE_BUCKET") or "place-photos",
     )
