@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Panel de administración de RutaSM</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.45;
+      background: #f5f7fb;
+      color: #172033;
+    }
+    body { margin: 0 auto; max-width: 70rem; padding: 1.5rem; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.2rem; }
+    :focus-visible { outline: 3px solid #1557b0; outline-offset: 2px; }
+    button, input, select, textarea { font: inherit; }
+    button {
+      background: #1557b0;
+      border: 1px solid #1557b0;
+      border-radius: 0.35rem;
+      color: #fff;
+      cursor: pointer;
+      padding: 0.45rem 0.8rem;
+    }
+    button.secondary { background: #fff; color: #1557b0; }
+    button.danger { background: #a4262c; border-color: #a4262c; }
+    label { display: block; font-weight: 600; margin-top: 0.7rem; }
+    input, select, textarea {
+      border: 1px solid #8792a6;
+      border-radius: 0.35rem;
+      box-sizing: border-box;
+      display: block;
+      margin-top: 0.25rem;
+      max-width: 100%;
+      padding: 0.4rem 0.5rem;
+      width: 100%;
+    }
+    textarea { min-height: 4rem; resize: vertical; }
+    input[type="checkbox"] { display: inline; width: auto; }
+    fieldset { border: 1px solid #ccd3e0; border-radius: 0.5rem; margin: 1rem 0; padding: 1rem; }
+    legend { font-weight: 700; padding: 0 0.3rem; }
+    details { background: #fff; border: 1px solid #d9dee8; border-radius: 0.5rem; margin: 0.8rem 0; padding: 0.6rem 0.9rem; }
+    summary { cursor: pointer; font-weight: 700; padding: 0.3rem 0; }
+    .field-grid { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .row { border-top: 1px solid #e2e6ee; padding: 0.6rem 0; }
+    .row-summary { align-items: center; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; }
+    .row-summary code { overflow-wrap: anywhere; }
+    .empty { color: #57627a; font-style: italic; }
+    #estado { border-radius: 0.35rem; margin: 1rem 0; min-height: 1.5rem; padding: 0.6rem 0.8rem; }
+    #estado[data-tipo="error"] { background: #fdeaec; color: #8b1119; }
+    #estado[data-tipo="ok"] { background: #e6f4ea; color: #146134; }
+    [hidden] { display: none !important; }
+  </style>
+  <script src="/admin/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Panel de administración de RutaSM</h1>
+    <p>Gestiona lugares, alias, categorías, cierres y fotografías del campus.</p>
+  </header>
+
+  <p id="estado" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <section id="acceso" aria-labelledby="titulo-acceso">
+    <h2 id="titulo-acceso">Iniciar sesión</h2>
+    <form id="formulario-acceso">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" name="correo" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      <div class="actions">
+        <button type="submit">Entrar al panel</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="panel" hidden>
+    <div class="actions">
+      <button id="cerrar-sesion" type="button" class="secondary">Cerrar sesión</button>
+      <button id="recargar" type="button" class="secondary">Actualizar datos</button>
+    </div>
+
+    <details open>
+      <summary><span id="num-lugares">Lugares</span></summary>
+      <div data-entidad="places"></div>
+    </details>
+    <details>
+      <summary><span id="num-alias">Alias</span></summary>
+      <div data-entidad="aliases"></div>
+    </details>
+    <details>
+      <summary><span id="num-categorias">Categorías</span></summary>
+      <div data-entidad="categories"></div>
+    </details>
+    <details>
+      <summary><span id="num-cierres">Cierres</span></summary>
+      <div data-entidad="closures"></div>
+    </details>
+    <details>
+      <summary>Fotografías</summary>
+      <div data-entidad="photos"></div>
+    </details>
+  </main>
+</body>
+</html>
