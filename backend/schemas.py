@@ -25,6 +25,14 @@ class HealthOut(BaseModel):
     service: str
 
 
+class PublicConfigOut(BaseModel):
+    """Safe browser bootstrap values; the strict shape blocks secret leakage."""
+
+    supabase_url: str
+    publishable_key: str
+    storage_bucket: str
+
+
 class CategoryOut(BaseModel):
     """Category record with its active-place count."""
 
