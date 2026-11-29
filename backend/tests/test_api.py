@@ -399,3 +399,48 @@ def test_admin_allowlist_from_env(monkeypatch, client):
     assert client.get("/api/admin/places", headers=headers("env-admin")).status_code == 200
     assert client.get("/api/admin/places", headers=headers("second-env-admin")).status_code == 200
     assert client.get("/api/admin/places", headers=headers("intruder")).status_code == 403
+
+
+def test_public_config_exposes_only_browser_values(monkeypatch, client):
+    """Browser config carries public values only, never backend credentials."""
+
+    import backend.app as app_module
+    from backend.config import Settings
+
+    settings = Settings(
+        "https://project.supabase.co",
+        "public-test-key",
+        "secret-test-key",
+        "https://jwks.invalid",
+        "postgresql://user:password@db.invalid/rutasm",
+        "admin-id-a,admin-id-b",
+    )
+    monkeypatch.setattr(app_module, "load_settings", lambda: settings)
+
+    response = client.get("/api/config")
+    assert response.status_code == 200
+    assert response.json() == {
+        "supabase_url": "https://project.supabase.co",
+        "publishable_key": "public-test-key",
+        "storage_bucket": "place-photos",
+    }
+    for forbidden in (
+        "secret-test-key",
+        "postgresql://",
+        "jwks.invalid",
+        "admin-id-a",
+    ):
+        assert forbidden not in response.text
+
+
+def test_admin_script_is_served_next_to_page(client):
+    """The admin HTML loads a real, dependency-free script from the backend."""
+
+    page = client.get("/admin")
+    assert page.status_code == 200
+    assert 'src="/admin/app.js"' in page.text
+
+    script = client.get("/admin/app.js")
+    assert script.status_code == 200
+    assert "javascript" in script.headers["content-type"]
+    assert "grant_type=password" in script.text
