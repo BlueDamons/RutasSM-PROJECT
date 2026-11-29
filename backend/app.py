@@ -8,18 +8,21 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from backend.config import load_settings
 from backend.db import get_db
 from backend.routers import admin, places, reports, routes
-from backend.schemas import HealthOut
+from backend.schemas import HealthOut, PublicConfigOut
 
-_ADMIN_PAGE = Path(__file__).resolve().parent.parent / "admin" / "index.html"
+_ADMIN_DIR = Path(__file__).resolve().parent.parent / "admin"
+_ADMIN_PAGE = _ADMIN_DIR / "index.html"
+_ADMIN_SCRIPT = _ADMIN_DIR / "app.js"
 
 app = FastAPI(
     title="RutaSM API",
@@ -60,6 +63,18 @@ def health(db: Session = Depends(get_db)) -> HealthOut:
     )
 
 
+@app.get("/api/config", response_model=PublicConfigOut, tags=["system"])
+def public_config() -> PublicConfigOut:
+    """Expose only public browser bootstrap values, never backend credentials."""
+
+    settings = load_settings()
+    return PublicConfigOut(
+        supabase_url=settings.supabase_url,
+        publishable_key=settings.supabase_publishable_key,
+        storage_bucket=settings.storage_bucket,
+    )
+
+
 @app.get(
     "/admin",
     response_class=HTMLResponse,
@@ -78,6 +93,15 @@ def admin_page() -> HTMLResponse | FileResponse:
 <body><h1>RutaSM admin</h1><p>The admin interface is not installed yet.</p></body>
 </html>"""
     )
+
+
+@app.get("/admin/app.js", include_in_schema=False)
+def admin_script() -> FileResponse:
+    """Serve the admin UI JavaScript next to its page."""
+
+    if not _ADMIN_SCRIPT.is_file():
+        raise HTTPException(status_code=404, detail="Admin script not installed")
+    return FileResponse(_ADMIN_SCRIPT, media_type="text/javascript")
 
 
 __all__ = ["app", "get_db"]
