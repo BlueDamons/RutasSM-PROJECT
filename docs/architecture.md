@@ -2,67 +2,107 @@
 
 ## Overview
 
-RutaSM v2 is a static single-page application. There is no server-side component, database or authentication layer. The browser loads Leaflet from a CDN, two map tile providers over HTTPS, and three local ES modules.
+RutaSM v2 is a split-stack prototype:
 
-```text
-index.html
-  ├── assets/styles.css          design system and responsive layout
-  └── assets/app.js              presentation and interaction
-        ├── assets/data.js       campus graph and POIs
-        └── assets/router.js     routing algorithms
-tests/router.test.js  ─────────> assets/router.js + assets/data.js
+- **Browser client** (`index.html`, `assets/*`) for directory search, place sheets, route comparison, simulated navigation, and offline fallback.
+- **FastAPI backend** (`backend/*`) for public catalogue/routing/report endpoints and admin CRUD.
+- **Supabase PostgreSQL/PostGIS** for persistent catalogue, graph, closures, reports, analytics and admin allowlist data.
+- **Supabase Auth/Storage** for admin authentication and optional place photo uploads.
+
+```mermaid
+flowchart TD
+    subgraph Browser
+        UI[index.html + assets/app.js]
+        APIClient[assets/api.js]
+        RouterJS[assets/router.js]
+        Snapshot[assets/campus-snapshot.js]
+        AdminUI[admin/index.html + admin/app.js]
+    end
+
+    subgraph Backend
+        FastAPI[FastAPI app\nbackend/app.py]
+        Routers[Routers\nplaces/routes/reports/admin]
+        Services[Services\nsearch/router]
+        DBLayer[SQLAlchemy + Alembic]
+    end
+
+    subgraph Supabase
+        PG[(PostgreSQL + PostGIS)]
+        Auth[Supabase Auth / JWKS]
+        Storage[Supabase Storage]
+    end
+
+    UI --> APIClient
+    APIClient -->|live API| FastAPI
+    APIClient -->|offline fallback| Snapshot
+    Snapshot --> RouterJS
+    UI --> RouterJS
+    AdminUI -->|GET /api/config| FastAPI
+    AdminUI -->|Bearer JWT admin requests| FastAPI
+    AdminUI -->|authenticated upload| Storage
+    FastAPI --> Routers
+    Routers --> Services
+    Routers --> DBLayer
+    Services --> DBLayer
+    DBLayer --> PG
+    FastAPI -->|verify JWT| Auth
 ```
 
-`data.js` and `router.js` deliberately contain no DOM or Leaflet references. This lets Node run the exact production algorithms in the test suite.
+## Backend
 
-## Data layer (`assets/data.js`)
+### Application entrypoint
 
-- Converts latitude/longitude to a local planar coordinate system in metres around `[-12.0540, -77.0870]`. At campus scale the distortion is negligible for routing.
-- Exposes 37 points of interest with id, name, short label, icon, category and verification flag.
-- Adds 28 surveyed junctions (gates, intersections, a 12-node ring around the stadium).
-- Builds undirected edges with attributes: `distance`, `stairs`, `work` (simulated closure) and `kind` (`path` or `access`).
-- Projects visually georeferenced POIs onto the nearest non-stair path, splits that edge to preserve topology, and links the POI with a dashed `access` connector.
-- Produces an adjacency list and validation helpers (`validateGraph`, `graphStats`, `edgeKey`).
+`backend/app.py` creates the FastAPI app, enables CORS, mounts routers, serves OpenAPI at `/docs`, and serves the admin UI at `/admin` and `/admin/app.js`.
 
-Current graph scale: 80 nodes, 90 edges, 37 POIs, 2 stair segments and 26 approximate access connectors.
+### Configuration
 
-## Routing layer (`assets/router.js`)
+`backend/config.py` reads environment variables and can load a local `.env` file outside pytest. Supported variables are listed in `.env.example`. `GET /api/config` exposes only public browser bootstrap values (`supabase_url`, `publishable_key`, `storage_bucket`).
 
-- `findRoute(from, to, options)` — A* with a binary heap and an admissible heuristic.
-- `dijkstra(from, to, options)` — same graph and weights with zero heuristic; the reference used by tests.
-- Weight model: `d / v + τ` for time modes, `d` for distance mode; `τ = 20 s` on stairs.
-- Accessibility rules: stairs are excluded for the `accessible` criterion and for `reduced`/`wheelchair` profiles; those profiles also lower walking speed.
-- Dynamic closures: edges are filtered by stable key before expansion.
-- `buildSteps(path)` — groups edges into turn instructions in Spanish.
-- `optimiseStops(from, stops, to, options)` — computes pairwise costs, solves the fixed-endpoint travelling-salesman problem with Held–Karp DP, then concatenates optimal legs. Bounded to six intermediate stops.
-- `searchPoi` and `nearestNodeFromLatLng` — accent-insensitive search and simplified map matching to the closest graph node.
+### Data model
 
-## Presentation layer (`assets/app.js`)
+`backend/models.py` defines SQLAlchemy models for categories, places, aliases, graph nodes/edges, closures, reports, analytics events and admin users. Alembic migrations own the PostGIS-aware schema.
 
-- Owns mutable UI state: origin, destination, mode, profile, stops, closures, favourites, recent destinations, local reports and navigation progress.
-- Renders POI pins and route polylines with Leaflet layer groups. Dashed orange segments indicate approximate connectors; dashed amber segments indicate stairs.
-- Recalculates all three criteria for the bottom panel, highlights the selected alternative, and fits the map to the active route.
-- Implements simulated walking: a marker advances along the path with `requestAnimationFrame`, the current instruction is highlighted, progress and ETA update, and optional Spanish speech synthesis announces each new instruction.
-- Persists preferences in `localStorage` under the `rutasm.v2.` prefix.
-- Encodes origin, destination, mode, profile and stops in the URL hash so routes can be shared.
-- Handles keyboard search (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), focus states and `prefers-reduced-motion`.
+### Public API
 
-## Map providers
+- `GET /api/health` - service/database health.
+- `GET /api/config` - public browser bootstrap config.
+- `GET /api/categories` - category tree with active place counts.
+- `GET /api/places?q=&category=&limit=` - SQL search over names, buildings and aliases.
+- `GET /api/places/{place_id}` - place detail with aliases and approximation notice.
+- `GET /api/recent` - anonymous recent/popular searches.
+- `POST /api/routes` - route computation with mode/profile/via/closures.
+- `POST /api/reports` - anonymous issue report.
 
-| Layer | Source | Attribution |
-| --- | --- | --- |
-| Streets | OpenStreetMap tile server | © OpenStreetMap contributors |
-| Satellite | Esri World Imagery | Esri, Maxar, Earthstar Geographics |
+### Admin API
 
-No tiles are stored in the repository. Availability and terms depend on the providers.
+`/api/admin/*` endpoints require a verified Supabase bearer token. `backend/auth.py` validates JWT signature/audience/expiry through JWKS, then enforces an allowlist from `ADMIN_USER_IDS` or active `AdminUser` rows. If both are empty, it provisions the first authenticated user as admin (trust-on-first-use).
 
-## Privacy and security
+Admin CRUD covers places, aliases, categories, closures and report status updates. Place create/update keeps the graph routable by creating/updating a node and access edge when coordinates are available.
 
-- No registration, cookies, analytics or network requests beyond static assets and map tiles.
-- Geolocation is opt-in, snapped to a campus node, and never transmitted.
-- Reports and favourites are stored only in the browser and labelled as local in the UI.
-- Markdown/HTML from user reports is inserted as text, not executed; map popups escape values through Leaflet.
+## Routing
 
-## Performance notes
+`backend/services/router.py` is the authoritative routing engine for live API requests. It loads the graph from SQL on every public call so admin edits and active authoritative closures take effect immediately. It implements:
 
-The graph is small (80 nodes, 79 edges), so A* with linear scans would already be fast. A binary heap is used to keep the design compatible with the charter's larger target graph (~3,200 nodes, ~7,800 edges). Multi-stop planning performs at most `O(n²)` searches before the DP step; `n ≤ 6`.
+- A* for optimal path search with an admissible straight-line heuristic.
+- Dijkstra as a zero-heuristic reference used by tests.
+- Cost model: time-based modes use `distance_m / speed + 20s` for stairs; `short` uses metres. `accessible` and reduced-mobility/wheelchair profiles exclude stairs.
+- Exact Held–Karp ordering for up to six intermediate stops.
+- Spanish turn-by-turn instructions.
+
+`assets/router.js` mirrors the routing behavior for browser/offline use. `assets/api.js` tries the FastAPI endpoint first with a short timeout, then falls back to `assets/campus-snapshot.js` when the API cannot answer.
+
+## Search
+
+`backend/services/search.py` performs SQL candidate selection with accent folding and `LIKE` matching, then ranks exact normalized matches before partial matches, verified before unverified, and name as a final tie-breaker.
+
+## Offline snapshot
+
+`backend/export_snapshot.py` writes `assets/campus-snapshot.js` as an ES module containing places, aliases, categories, nodes and edges in the same shapes the browser client expects. Regenerate it after catalogue or graph edits that should be available offline.
+
+## Privacy and security boundaries
+
+- No secret keys or database passwords are exposed to the browser.
+- `/api/config` returns only public Supabase bootstrap values.
+- Admin tokens are verified server-side; the admin UI keeps access tokens in memory only.
+- Public report submission accepts no personal fields.
+- Request-scoped route closures are not persisted; authoritative closures are managed through admin endpoints.
