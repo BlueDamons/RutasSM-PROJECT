@@ -3,46 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#8b1a1a">
-  <meta name="description" content="Mapa peatonal interactivo de la Ciudad Universitaria de la UNMSM: busca destinos, compara rutas y camina con indicaciones paso a paso.">
-  <title>RutaSM · Mapa peatonal de la UNMSM</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238b1a1a'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Georgia' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="description" content="Directorio y mapa peatonal de la Ciudad Universitaria de la UNMSM: busca lugares, compara rutas y camina con indicaciones paso a paso.">
+  <title>RutaSM · Directorio y mapa de la UNMSM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a73e8'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Georgia' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#results">Saltar a los resultados de búsqueda</a>
+  <a class="skip-link" href="#results">Saltar al directorio de lugares</a>
 
   <div id="map" role="application" aria-label="Mapa interactivo de la Ciudad Universitaria de la UNMSM"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">RS</div>
-      <div>
-        <strong>RutaSM</strong>
-        <span>Ciudad Universitaria · UNMSM</span>
+  <aside id="sidebar" class="sidebar" aria-label="Directorio y panel de RutaSM">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RS</div>
+        <div class="brand-copy">
+          <strong>RutaSM</strong>
+          <span>Ciudad Universitaria · UNMSM</span>
+        </div>
+        <button id="algo" class="icon-btn" type="button" title="Ver el algoritmo de rutas" aria-label="Ver el algoritmo de rutas">{ }</button>
       </div>
-      <span class="badge">Prototipo v2</span>
+
+      <div class="search-shell">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="q" type="search" placeholder="Buscar facultad, servicio o puerta…" aria-label="Buscar destino" aria-controls="results" aria-expanded="false" autocomplete="off">
+        <button id="clear" class="icon-btn secondary" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" hidden>×</button>
+        <span id="connectionBadge" class="connection" role="status" aria-live="polite" data-status="checking">Conectando…</span>
+      </div>
+
+      <div id="filters" class="filters" role="group" aria-label="Filtrar el directorio por categoría"></div>
     </div>
 
-    <div class="search-shell">
-      <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="q" type="search" placeholder="Buscar facultad, servicio o puerta…" aria-label="Buscar destino" aria-controls="results" aria-expanded="false" autocomplete="off">
-      <button id="clear" class="icon-btn secondary" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" hidden>×</button>
-      <button id="algo" class="icon-btn" type="button" title="Ver el algoritmo de rutas" aria-label="Ver el algoritmo de rutas">{ }</button>
-    </div>
+    <div id="results" class="results directory" role="listbox" aria-label="Directorio de lugares" tabindex="-1"></div>
 
-    <div id="filters" class="filters" role="group" aria-label="Filtrar destinos por tipo">
-      <button class="filter on" type="button" data-group="all" aria-pressed="true">Todos</button>
-      <button class="filter" type="button" data-group="Facultades" aria-pressed="false">Facultades</button>
-      <button class="filter" type="button" data-group="Servicios" aria-pressed="false">Servicios</button>
-      <button class="filter" type="button" data-group="Accesos" aria-pressed="false">Accesos</button>
-      <button class="filter" type="button" data-group="Lugares" aria-pressed="false">Lugares</button>
-      <button class="filter" type="button" data-group="fav" aria-pressed="false">★ Favoritos</button>
-    </div>
+    <section id="placeSheet" class="panel place-panel" aria-labelledby="placeName" hidden>
+      <div class="panel-grip" aria-hidden="true"></div>
+      <button id="closePlace" class="close" type="button" aria-label="Cerrar la ficha del lugar">×</button>
+      <div class="place-head">
+        <span id="placeIcon" class="glyph big" aria-hidden="true">📍</span>
+        <div>
+          <span class="eyebrow">FICHA DEL LUGAR</span>
+          <h1 id="placeName">Lugar</h1>
+          <p id="placeLocation"></p>
+        </div>
+      </div>
+      <p id="placeDescription" class="place-description" hidden></p>
+      <div id="placeNotice" class="notice" role="note" hidden></div>
+      <dl class="place-facts">
+        <div><dt>Categoría</dt><dd id="placeCategory">—</dd></div>
+        <div><dt>Edificio</dt><dd id="placeBuilding">—</dd></div>
+        <div><dt>Piso</dt><dd id="placeFloor">—</dd></div>
+        <div><dt>Horario conocido</dt><dd id="placeHours">—</dd></div>
+      </dl>
+      <section class="alias-section" aria-labelledby="aliasTitle">
+        <h2 id="aliasTitle">Otros nombres</h2>
+        <ul id="placeAliases" class="aliases"></ul>
+      </section>
+      <div class="panel-actions">
+        <button id="directions" class="btn primary" type="button">Cómo llegar</button>
+        <button id="savePlace" class="btn" type="button" aria-pressed="false">☆ Guardar</button>
+        <button id="sharePlace" class="btn" type="button">Compartir</button>
+      </div>
+    </section>
 
-    <div id="results" class="results" role="listbox" aria-label="Destinos encontrados" hidden></div>
-  </header>
+    <section id="routeSheet" class="panel route-panel" aria-labelledby="destName" hidden>
+      <div class="panel-grip" aria-hidden="true"></div>
+      <button id="closeRoute" class="close" type="button" aria-label="Cerrar el detalle de la ruta">×</button>
+      <div class="route-head">
+        <span class="eyebrow">RUTA PEATONAL</span>
+        <h1 id="destName">Selecciona un destino</h1>
+        <p id="routeSummary" aria-live="polite"></p>
+      </div>
+
+      <div class="route-fields">
+        <label for="originSearch">Origen</label>
+        <div class="field">
+          <span class="field-dot from" aria-hidden="true"></span>
+          <input id="originSearch" type="search" placeholder="Buscar punto de partida…" aria-label="Buscar punto de partida" aria-controls="originResults" aria-expanded="false" autocomplete="off">
+          <button id="clearOrigin" class="icon-btn secondary small" type="button" aria-label="Limpiar el origen" hidden>×</button>
+        </div>
+        <div id="originResults" class="results origin-results" role="listbox" aria-label="Orígenes encontrados" hidden></div>
+        <span class="field-label">Destino</span>
+        <div class="field static">
+          <span class="field-dot to" aria-hidden="true"></span>
+          <span id="destField">—</span>
+        </div>
+      </div>
+
+      <div id="stops" class="stops" aria-label="Paradas intermedias"></div>
+      <div id="alts" class="alts" role="group" aria-label="Criterios de la ruta"></div>
+      <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+      <div id="steps" class="steps" hidden></div>
+
+      <div class="panel-actions">
+        <button id="addStop" class="btn" type="button">+ Parada</button>
+        <button id="share" class="btn" type="button">Compartir</button>
+        <button id="go" class="btn primary" type="button" disabled>Iniciar caminata</button>
+      </div>
+      <div id="navActions" class="panel-actions" hidden>
+        <button id="voice" class="btn" type="button" aria-pressed="false">🔊 Voz</button>
+        <button id="stopNav" class="btn danger" type="button">Detener navegación</button>
+      </div>
+    </section>
+  </aside>
 
   <nav class="toolbar" aria-label="Herramientas del mapa">
     <button id="layers" class="tool" type="button" title="Cambiar base del mapa" aria-label="Cambiar entre mapa y satélite">🗺️</button>
@@ -54,6 +119,14 @@
     <button id="aboutBtn" class="tool" type="button" title="Acerca de los datos" aria-label="Acerca de los datos">ℹ️</button>
   </nav>
 
+  <div id="legend" class="legend" aria-label="Leyenda del mapa">
+    <b>Leyenda</b>
+    <span><i class="key-line route" aria-hidden="true"></i> Ruta sugerida</span>
+    <span><i class="key-line access" aria-hidden="true"></i> Conexión aproximada</span>
+    <span><i class="key-line stairs" aria-hidden="true"></i> Escaleras</span>
+    <span><i class="key-dot" aria-hidden="true"></i> 🚧 Cierre simulado</span>
+  </div>
+
   <div id="navBanner" class="nav-banner" role="status" aria-live="polite" hidden>
     <span id="navIcon" class="glyph" aria-hidden="true">⬆️</span>
     <div>
@@ -62,33 +135,6 @@
     </div>
     <button id="navExit" class="exit" type="button">Salir</button>
   </div>
-
-  <section id="sheet" class="sheet" aria-label="Detalle de la ruta">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="route-head">
-      <div>
-        <span class="eyebrow" id="routeEyebrow">RUTA SUGERIDA</span>
-        <h1 id="destName">Selecciona un destino</h1>
-        <p id="originLine"></p>
-      </div>
-      <button id="closeRoute" class="close" type="button" aria-label="Cerrar el detalle de la ruta">×</button>
-    </div>
-
-    <div id="stops" class="stops"></div>
-    <div id="alts" class="alts" role="group" aria-label="Criterios de la ruta"></div>
-    <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
-    <div id="steps" class="steps" hidden></div>
-
-    <div class="sheet-actions">
-      <button id="addStop" class="btn" type="button">+ Parada</button>
-      <button id="share" class="btn" type="button">Compartir</button>
-      <button id="go" class="btn primary" type="button" disabled>Iniciar caminata</button>
-    </div>
-    <div id="navActions" class="sheet-actions" hidden>
-      <button id="voice" class="btn" type="button" aria-pressed="false">🔊 Voz</button>
-      <button id="stopNav" class="btn danger" type="button">Detener navegación</button>
-    </div>
-  </section>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -104,7 +150,7 @@
 
   <dialog id="algoDlg" aria-labelledby="algoTitle">
     <h2 id="algoTitle">Cómo calculamos tu ruta</h2>
-    <p>El campus se modela como un grafo ponderado: cada punto es un nodo y cada sendero es una arista. usamos A* con una heurística de distancia en línea recta, que nunca sobreestima el costo real, por lo que la ruta encontrada es óptima.</p>
+    <p>El campus se modela como un grafo ponderado: cada punto es un nodo y cada sendero es una arista. Usamos A* con una heurística de distancia en línea recta, que nunca sobreestima el costo real, por lo que la ruta encontrada es óptima.</p>
     <h3>Modelo de peso</h3>
     <p><code>w(e) = distancia(e) / velocidad + penalización por escaleras</code>. La ruta accesible excluye las escaleras; el modo «más corta» minimiza metros y los demás minimizan segundos.</p>
     <h3>Código del motor</h3>
@@ -114,11 +160,11 @@
 
   <dialog id="aboutDlg" aria-labelledby="aboutTitle">
     <h2 id="aboutTitle">Acerca de RutaSM</h2>
-    <p>Prototipo web de navegación peatonal para la Ciudad Universitaria de la UNMSM, desarrollado por la Facultad de Ciencias Matemáticas. Funciona sin registro y sin clave de API: usa Leaflet con capas de OpenStreetMap y Esri World Imagery.</p>
+    <p>Directorio y navegación peatonal para la Ciudad Universitaria de la UNMSM, desarrollado por la Facultad de Ciencias Matemáticas. Funciona sin registro: usa Leaflet con capas de OpenStreetMap y Esri World Imagery y consulta una API pública con una copia local como respaldo.</p>
     <h3>Datos y precisiones</h3>
     <ul>
       <li id="aboutStats"></li>
-      <li>Las coordenadas de los 11 primeros destinos fueron aportadas directamente; el resto se georreferenció visualmente desde un croquis.</li>
+      <li>Las coordenadas verificadas provienen del levantamiento disponible; el resto se georreferenció visualmente desde un croquis.</li>
       <li>Los conectores discontinuos hacia edificios y puertas son aproximaciones, no senderos levantados en campo.</li>
       <li>Los tiempos son estimaciones de caminata; no incluyen semáforos, aglomeraciones ni horarios de puertas.</li>
       <li>Los reportes y favoritos se guardan solo en este dispositivo y no se envían a la universidad.</li>
@@ -134,8 +180,8 @@
 
   <dialog id="stopsDlg" aria-labelledby="stopsTitle">
     <h2 id="stopsTitle">Añadir una parada</h2>
-    <p>Puedes incluir hasta 6 paradas intermedias. El motor prueba todos los órdenes posibles y elige el más corto.</p>
-    <input id="stopSearch" type="search" placeholder="Busca una parada…" aria-label="Buscar parada" autocomplete="off">
+    <p>Puedes incluir hasta 6 paradas intermedias. El motor prueba todos los órdenes posibles y elige el más conveniente.</p>
+    <input id="stopSearch" type="search" placeholder="Busca una parada…" aria-label="Buscar parada" aria-controls="stopResults" aria-expanded="false" autocomplete="off">
     <div id="stopResults" class="results" role="listbox" aria-label="Destinos para añadir"></div>
     <div class="dialog-actions"><button id="stopsClose" class="btn primary" type="button">Listo</button></div>
   </dialog>
