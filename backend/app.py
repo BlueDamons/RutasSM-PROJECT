@@ -11,6 +11,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -19,6 +20,8 @@ from backend.config import load_settings
 from backend.db import get_db
 from backend.routers import admin, places, reports, routes
 from backend.schemas import HealthOut, PublicConfigOut
+
+_STATIC_DIR = Path(__file__).resolve().parent.parent
 
 _ADMIN_DIR = Path(__file__).resolve().parent.parent / "admin"
 _ADMIN_PAGE = _ADMIN_DIR / "index.html"
@@ -45,6 +48,8 @@ app.include_router(places.router)
 app.include_router(routes.router)
 app.include_router(reports.router)
 app.include_router(admin.router)
+
+app.mount("/assets", StaticFiles(directory=str(_STATIC_DIR / "assets")), name="assets")
 
 
 @app.get("/api/health", response_model=HealthOut, tags=["system"])
@@ -102,6 +107,13 @@ def admin_script() -> FileResponse:
     if not _ADMIN_SCRIPT.is_file():
         raise HTTPException(status_code=404, detail="Admin script not installed")
     return FileResponse(_ADMIN_SCRIPT, media_type="text/javascript")
+
+
+@app.get("/", include_in_schema=False)
+def spa() -> FileResponse:
+    """Serve the static client entry point."""
+
+    return FileResponse(_STATIC_DIR / "index.html")
 
 
 __all__ = ["app", "get_db"]

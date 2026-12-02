@@ -1,0 +1,11 @@
+.env
+.git
+.github
+tests
+docs
+migrations
+scripts
+board
+__pycache__
+*.pyc
+.pytest_cache
