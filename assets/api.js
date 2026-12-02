@@ -14,7 +14,9 @@ import { MAX_STOPS, MODES, PROFILES, createRouter } from './router.js';
 
 const configuredBase = typeof window !== 'undefined' && window.RUTASM_API_BASE
   ? window.RUTASM_API_BASE
-  : 'http://127.0.0.1:8001';
+  : (typeof window !== 'undefined' && window.location && /^https?:$/.test(window.location.protocol)
+    ? window.location.origin
+    : 'http://127.0.0.1:8001');
 const API_BASE = String(configuredBase).replace(/\/+$/, '');
 const TIMEOUT_MS = 2000;
 const DEFAULT_LIMIT = 40;
